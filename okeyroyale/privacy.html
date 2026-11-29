@@ -25,7 +25,7 @@
 <p>When signed in (including as a guest), your whole progress record from section 2 is stored in Google <b>Cloud Firestore</b> (Frankfurt, Germany) in a record only your account can read or write. It holds no email, password or location.</p>
 
 <h2>4. Online tables and chat</h2>
-<p>At an online table the server receives your nickname, character and cosmetics, level, the random device ID, your player ID and sign-in token when signed in, your moves and your table chat, and sees your IP address while connected. Chat is only relayed to the table and not stored; insults and links are masked. The server's technical logs may contain nicknames, table codes and times; they are used only to fix problems and are not shared.</p>
+<p>At an online table the server receives your nickname, character and cosmetics, level, the random device ID, your player ID and sign-in token when signed in, your moves and your table chat, and sees your IP address while connected. Chat is only relayed to the table and not stored; insults and links are masked. The server's technical logs may contain nicknames, table codes and times; they are used only to fix problems, are not shared and are kept for at most 30 days.</p>
 
 <h2>5. Purchases</h2>
 <p>Chip packs, the starter pack and the VIP subscription are sold through <b>Google Play</b>; Google handles the payment and we never see your card. We receive the product, order ID, receipt and whether VIP is active, only to grant each purchase once. Purchases go through <b>Unity Technologies</b>' purchasing library (Unity IAP), which sends the purchase (product, order ID, receipt) and device details (model, OS, language, app version, Unity install ID) to Unity (<a href="https://unity.com/legal/privacy-policy">Unity privacy policy</a>). VIP renews automatically; cancel any time in Google Play &gt; Payments &amp; subscriptions &gt; Subscriptions.</p>
@@ -37,7 +37,7 @@
 <p>The game engine (<b>Unity</b>) may send a technical report (device model, OS, error log) to Unity when the game crashes or hangs, and Google Play collects crash reports under its own policy. These reports hold no name, email or progress.</p>
 
 <h2>8. Security and retention</h2>
-<p>All connections are encrypted (HTTPS and secure WebSocket). Each cloud-save record can only be read and written by its own account. Account, friend data and cloud save are kept until you delete your account; deletion is immediate on our server and backups are cleared within 30 days. Chat is not stored; technical logs are kept only for troubleshooting, for a limited time.</p>
+<p>All connections are encrypted (HTTPS and secure WebSocket). Each cloud-save record can only be read and written by its own account. Account, friend data and cloud save are kept until you delete your account; deletion is immediate on our server and backups are cleared within 30 days. Chat is not stored; technical logs are kept for at most 30 days.</p>
 
 <h2>9. Service providers and transfers</h2>
 <p>Your data is processed on servers outside Turkey by these providers, as needed to run the game: Google (Firebase Authentication, Cloud Firestore in Frankfurt, AdMob, Google Play), Unity Technologies (purchasing library, crash reports) and Oracle Cloud (Frankfurt), where our game server runs. We do not sell your data.</p>
