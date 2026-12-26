@@ -3,36 +3,383 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pirate Dominion</title>
-<meta name="description" content="Pirate Dominion: filonu kur, Kraken'i salıver, 20 çağ boyunca denizlerin hâkimi ol!">
-<style>
-  :root { --deep: #0b2e36; --cream: #fff3d6; --gold: #ffcf5a; --ink: #2b1608; }
-  * { box-sizing: border-box; }
-  body { margin: 0; min-height: 100vh; background: linear-gradient(#1f7a86, var(--deep)) fixed; color: var(--cream);
-         font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; line-height: 1.5; }
-  main { max-width: 760px; margin: 0 auto; padding: 40px 16px 56px; text-align: center; }
-  img.logo { width: min(360px, 80vw); height: auto; border-radius: 28px; box-shadow: 0 14px 36px rgba(0, 0, 0, .4); }
-  h1 { font-size: 2.2rem; margin: 24px 0 8px; color: var(--gold); text-shadow: 0 3px 0 var(--ink); }
-  p.lead { font-size: 1.15rem; margin: 6px auto; max-width: 560px; }
-  p.en { opacity: .85; }
-  .links { margin-top: 28px; }
-  .links a { display: inline-block; margin: 8px; padding: 12px 22px; border-radius: 999px; background: var(--gold);
-             color: var(--ink); font-weight: 700; text-decoration: none; box-shadow: 0 4px 0 #b9860f; }
-  footer { margin-top: 36px; font-size: .95rem; opacity: .8; }
-  footer a { color: var(--cream); }
-</style>
+<title>CTN App Studio · Telefon oyunları</title>
+<meta name="description" content="Telefon için oyunlar yapıyoruz. Çıkanlar da sıradakiler de burada.">
+<meta name="theme-color" content="#1160cf">
+<link rel="canonical" href="https://tolga3326.github.io/">
+<link rel="icon" type="image/png" href="studyo/simge.png">
+<link rel="apple-touch-icon" href="studyo/simge.png">
+<link rel="preload" href="studyo/yazi.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CTN App Studio">
+<meta property="og:url" content="https://tolga3326.github.io/">
+<meta property="og:title" content="CTN App Studio · Telefon oyunları">
+<meta property="og:description" content="Telefon için oyunlar yapıyoruz. Çıkanlar da sıradakiler de burada.">
+<meta property="og:image" content="https://tolga3326.github.io/studyo/kart.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://tolga3326.github.io/#studyo","name":"CTN App Studio","url":"https://tolga3326.github.io/","email":"ctnappstudio@gmail.com","logo":"https://tolga3326.github.io/studyo/simge.png","sameAs":["https://play.google.com/store/apps/developer?id=CTN+APP+STUD%C4%B0O"]},{"@type":["VideoGame","MobileApplication"],"name":"Çekici Oyunu: Recovery Master","alternateName":"Tow Truck Sim: Recovery Master","operatingSystem":"Android","applicationCategory":"GameApplication","url":"https://play.google.com/store/apps/details?id=com.ctnappstudios.recoverymaster","publisher":{"@id":"https://tolga3326.github.io/#studyo"},"offers":{"@type":"Offer","price":0,"priceCurrency":"TRY"}},{"@type":["VideoGame","MobileApplication"],"name":"Pirate Dominion: Gemi Savaşı","alternateName":"Pirate Dominion: Ship Battle","operatingSystem":"Android","applicationCategory":"GameApplication","url":"https://play.google.com/store/apps/details?id=com.ctnappstudio.piratedominion","publisher":{"@id":"https://tolga3326.github.io/#studyo"},"offers":{"@type":"Offer","price":0,"priceCurrency":"TRY"}}]}</script>
+<!-- Fonts: Overpass (Red Hat), Paytone One (Vernon Adams), Russo One (Jovanny Lemonad), SIL Open Font License 1.1, cut down to the letters used here -->
+<style>@font-face{font-family:Yol;src:url(studyo/yazi.woff2) format("woff2");font-weight:500 900;font-display:swap}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:#1c1e24;color:#f3f0e8;font:500 17px/1.5 Yol,"Segoe UI",Roboto,system-ui,sans-serif;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,h3{font-weight:900;line-height:1.12;letter-spacing:-.012em;text-wrap:balance}
+p{text-wrap:pretty}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:6px}
+.ic{max-width:1240px;margin:0 auto;padding:0 20px}
+
+.ust{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 16px;padding:14px 20px 0;color:#fff}
+.ust .ad{font-size:27px;font-weight:900;line-height:1.1;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
+.ust nav{display:flex;align-items:center;gap:2px;font-weight:700;font-size:16px;line-height:1}
+.ust nav a{padding:15px 8px;text-decoration:none}
+.ust nav a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.dil{position:relative;display:block;padding:15px 20px 15px 8px}
+.dil:after{content:"";position:absolute;right:5px;top:50%;width:6px;height:6px;margin-top:-6px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.dil select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}
+.dil:focus-within{outline:3px solid #fff;outline-offset:-4px;border-radius:8px}
+.dil select option{color:#111}
+
+.dugme{display:inline-block;padding:16px 22px 14px;border:0;border-radius:10px;background:#f8b91d;color:#17181c;font:900 18px/1.15 Yol,"Segoe UI",Roboto,sans-serif;text-align:center;text-decoration:none;cursor:pointer;box-shadow:0 4px 0 #a26d00}
+.dugme:hover{background:#ffc93d}
+.dugme:active{transform:translateY(3px);box-shadow:0 1px 0 #a26d00}
+
+.serit{position:absolute;z-index:2;left:-16px;right:-16px;top:var(--y);height:40px;margin-top:-20px;transform:rotate(var(--aci));filter:drop-shadow(0 6px 5px rgba(0,0,0,.42));pointer-events:none}
+.bant{position:absolute;inset:0;display:flex;justify-content:center;overflow:hidden;background:#f6bd16;color:#17181c;clip-path:polygon(0 4%,9% 0,23% 5%,41% 1%,58% 4%,77% 0,100% 5%,100% 96%,84% 100%,66% 95%,47% 99%,29% 95%,12% 100%,0 96%)}
+.bant b{flex:none;padding:1px 15px 0;font-weight:900;font-size:16.5px;line-height:40px;letter-spacing:.035em;white-space:nowrap}
+.bant i{flex:none;width:92px;background:repeating-linear-gradient(-56deg,#17181c 0 12.5px,transparent 12.5px 25px)}
+.bant:after{content:"";position:absolute;inset:0;background:linear-gradient(103deg,transparent 14%,rgba(255,255,255,.34) 14.4%,rgba(255,255,255,0) 17%,transparent 38%,rgba(70,40,0,.22) 38.5%,transparent 40.5%,transparent 61%,rgba(255,255,255,.28) 61.4%,transparent 63.4%,transparent 82%,rgba(70,40,0,.2) 82.3%,transparent 84%),linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0) 30%,rgba(90,50,0,0) 68%,rgba(90,50,0,.3))}
+
+.dip{position:relative;background:#14161b;color:#c9c5ba;font-size:16px}
+.dip .ic{display:grid;gap:34px;padding-top:42px;padding-bottom:46px}
+.dip h2{margin-bottom:8px;color:#fff;font-size:20px}
+.dip a{text-decoration-thickness:1px;text-underline-offset:4px}
+.adres{display:table;padding:4px 0;color:#f8b91d;font-size:20px;font-weight:700}
+.sayfamiz{display:table;padding:8px 0}
+.gizlilik nav{display:flex;flex-wrap:wrap;gap:0 24px}
+.gizlilik a{padding:9px 0}
+.kucuk{color:#98948a;font-size:14px;line-height:1.5}
+.kucuk p+p{margin-top:6px}
+@media (max-width:359px){
+.ust{padding:12px 14px 0;column-gap:4px}
+.ust .ad{font-size:22px}
+.ust nav{font-size:15px}
+.ust nav a{padding:15px 5px}
+.dil{padding-left:5px}
+}
+@media (min-width:900px){
+.ust{padding:26px 4vw 0;gap:6px 24px}
+.ust .ad{font-size:40px}
+.ust nav{font-size:18px;gap:14px}
+.ic{padding:0 40px}
+.dip .ic{grid-template-columns:1fr 1fr;gap:40px 60px;padding-top:60px;padding-bottom:60px}
+.kucuk{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}.dugme:active{transform:none}}
+
+@font-face{font-family:Korsan;src:url(studyo/yazi-korsan.woff2) format("woff2");font-display:swap;unicode-range:U+0-3FF,U+1E00-1EFF,U+2000-2FFF}
+@font-face{font-family:Korsan;src:url(studyo/yazi-korsan-kiril.woff2) format("woff2");font-display:swap;unicode-range:U+400-52F}
+.ust{position:absolute;z-index:5;left:0;right:0;top:0}
+.ust h1{line-height:1}
+.ust .soz{grid-column:1/-1;max-width:34em;font-weight:700;font-size:16.5px;line-height:1.35}
+main{--v:1vw}
+@supports (width:1cqw){main{container-type:inline-size}main>*{--v:1cqw}}
+.oyun{position:relative}
+.sahne{display:block;position:relative}
+.sahne img{width:100%}
+.anlat{position:relative;z-index:2}
+.oyun h2{font-size:25px}
+.durum{min-height:1.4em;margin-top:12px;font-size:15px;line-height:1.4}
+.durum:empty{min-height:0;margin-top:0}
+.uzun{max-width:46em;font-size:18px;line-height:1.5}
+.ekranlar{display:flex;gap:16px;margin:26px -20px 0;padding:0 20px 6px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 20px;scrollbar-width:none}
+.ekranlar::-webkit-scrollbar{display:none}
+.ekranlar li{flex:none;scroll-snap-align:start}
+.ekranlar img{width:100%;border-radius:8px;background:rgba(0,0,0,.2)}
+.ekranlar figcaption{margin-top:10px;font-size:16px;line-height:1.4}
+.yatay li{width:min(80vw,430px)}
+.dikey li{width:min(47vw,240px)}
+.ucret{margin-top:22px;font-size:15px}
+
+.recovery{--boy:112.8;background:linear-gradient(#ded4c7 calc(var(--boy)*var(--v)),#ead9b6);color:#1c2442}
+.recovery .sahne img{aspect-ratio:1080/1218}
+.recovery .anlat{display:grid;grid-template-columns:minmax(0,122px) 1fr;gap:14px 16px;align-items:center;margin:-34px 14px 0;padding:24px 22px 22px;border-radius:16px;color:#fff;
+background:radial-gradient(circle at 13px 13px,#c9d6e8 0 3.2px,#0a3c85 3.6px 4.6px,transparent 5px),radial-gradient(circle at calc(100% - 13px) 13px,#c9d6e8 0 3.2px,#0a3c85 3.6px 4.6px,transparent 5px),radial-gradient(circle at 13px calc(100% - 13px),#c9d6e8 0 3.2px,#0a3c85 3.6px 4.6px,transparent 5px),radial-gradient(circle at calc(100% - 13px) calc(100% - 13px),#c9d6e8 0 3.2px,#0a3c85 3.6px 4.6px,transparent 5px),#0f55b3;
+box-shadow:inset 0 0 0 4px #0f55b3,inset 0 0 0 7px #fff,0 12px 22px rgba(40,30,15,.34)}
+.recovery .pano{display:contents}
+.recovery h2{font-size:23px}
+.recovery .kisa{grid-column:1/-1;font-weight:600;line-height:1.4}
+.recovery .indir,.recovery .durum{grid-column:1/-1}
+.recovery .durum{margin-top:0}
+.recovery .durum:empty{display:none}
+.indir{display:block;padding:18px 8px 16px;font-size:clamp(16px,5vw,20px)}
+.recovery .indir{box-shadow:0 5px 0 #0a2c63}
+.recovery .indir:active{box-shadow:0 2px 0 #0a2c63}
+.recovery .ayrinti{padding-top:30px;padding-bottom:46px}
+.recovery a:focus-visible{outline-color:#fff}
+
+.pirate{background:linear-gradient(#1b2150 0,rgba(16,24,62,0) 700px),#0b1433 url(studyo/kiyi/deniz.webp) 50% 0/900px;color:#fff3d6}
+.kiyi,.rihtim{position:absolute;z-index:3;left:0;right:0;overflow:hidden;pointer-events:none}
+.kiyi{top:-2px;height:128px}
+.kiyi i,.rihtim i{position:absolute;inset:0 -40px;background:repeat-x 50% 0/auto 100%}
+.kiyi .kum{background-image:url(studyo/kiyi/kum.svg)}
+.kiyi .kopuk{background-image:url(studyo/kiyi/kopuk.svg);animation:kopuk 7s ease-in-out infinite alternate}
+.pirate .sahne img{aspect-ratio:1200/1205;-webkit-mask-image:linear-gradient(#000 70%,transparent 99%);mask-image:linear-gradient(#000 70%,transparent 99%)}
+.pirate .anlat{margin-top:-64px;padding:0 20px;text-align:center}
+.pirate h2,.pirate .indir{font-family:Korsan,Yol,sans-serif;font-weight:400;letter-spacing:0}
+.pirate h2{color:#ffcf5a;font-size:27px;line-height:1.18}
+.pirate .kisa{max-width:30em;margin:10px auto 18px;font-weight:600;font-size:18px;line-height:1.42}
+.pirate .indir{max-width:420px;margin:0 auto;background:#ffc64a;color:#2b1608;box-shadow:0 5px 0 #7d3f10}
+.pirate .indir:hover{background:#ffd672}
+.pirate .indir:active{box-shadow:0 2px 0 #7d3f10}
+.ada{position:relative;z-index:0;width:min(56vw,250px);margin:0 auto 54px}
+.ada:before,.ada:after{content:"";position:absolute;z-index:-1;left:-24%;right:-24%;bottom:-19%;aspect-ratio:640/260;background:url(studyo/kiyi/ada.svg) 50%/100% 100%}
+.ada:after{background-image:url(studyo/kiyi/ada-kopuk.svg);animation:ada 6s ease-in-out infinite alternate}
+.pirate .ayrinti{padding-top:40px;padding-bottom:150px}
+@keyframes kopuk{from{transform:translate(-9px,-2px)}to{transform:translate(9px,5px)}}
+@keyframes ada{from{transform:scale(.985)}to{transform:scale(1.025)}}
+
+.duz{background:var(--zemin);color:var(--yazi)}
+.duz .sahne{max-width:1240px;margin:0 auto}
+.duz .anlat{padding:24px 20px 0}
+.duz .kisa{margin:10px 0 18px;font-weight:600;font-size:18px;line-height:1.42}
+.duz .indir{max-width:420px;background:var(--dugme);color:var(--dugme-yazi);box-shadow:0 5px 0 var(--dugme-alt)}
+.duz .indir:active{box-shadow:0 2px 0 var(--dugme-alt)}
+.duz .ayrinti{padding-top:30px;padding-bottom:56px}
+
+.siradaki{position:relative;padding:44px 0 64px;background:#1c1e24;overflow:hidden;overflow:clip;overflow-clip-margin:0}
+.rihtim{top:-126px;height:128px}
+.rihtim .duvar{background-image:url(studyo/kiyi/rihtim.svg)}
+.renkli .duvar{background:var(--zemin);-webkit-mask:url(studyo/kiyi/rihtim.svg) repeat-x 50% 0/auto 100%;mask:url(studyo/kiyi/rihtim.svg) repeat-x 50% 0/auto 100%}
+.rihtim .kopuk{background-image:url(studyo/kiyi/rihtim-kopuk.svg);animation:kopuk 8s ease-in-out infinite alternate-reverse}
+.siradaki h2{font-size:32px}
+.siradaki .ic>p{max-width:36em;margin:12px 0 22px;font-size:18px}
+.kartlar{display:grid;gap:44px;margin-top:44px}
+.kart{scroll-margin-top:30px}
+.kart .cerceve{position:relative}
+.kart .cerceve img{width:100%;aspect-ratio:1024/500;background:#2a2d35}
+.kart .altyazi{padding:22px 20px 0}
+.kart h3{font-size:24px}
+.kart p{margin:8px 0 6px;font-size:17px}
+.kart .bag{display:inline-block;padding:9px 0;color:#f8b91d;font-weight:700;text-underline-offset:5px;text-decoration-thickness:2px}
+
+@media (min-width:600px) and (max-width:899px){
+.recovery .anlat{grid-template-columns:30% 1fr;width:calc(100% - 40px);max-width:680px;margin:-60px auto 0;padding:30px}
+.recovery .kisa,.recovery .indir,.recovery .durum{grid-column:2}
+.recovery .logo{grid-row:1/span 3}
+.dikey li{width:230px}
+.kartlar{grid-template-columns:1fr 1fr;gap:44px 24px;padding:0 20px}
+.kart .altyazi{padding:22px 0 0}
+}
+@media (min-width:900px){
+.recovery{--boy:64.4}
+.ust .soz{max-width:none;font-size:19px}
+.oyun h2{font-size:34px}
+.uzun{font-size:20px}
+.ekranlar{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin:36px 0 0;padding:0;overflow:visible}
+.ekranlar li{width:auto}
+.yatay{grid-template-columns:1fr 1fr;gap:34px 32px}
+.recovery{--w:clamp(370px,40*var(--v),420px)}
+.recovery h2{font-size:25px}
+.recovery .sahne img{aspect-ratio:2048/1320}
+.recovery .sahne:before,.recovery .sahne:after{content:"";position:absolute;left:calc(4*var(--v) + .13*var(--w));width:calc(.74*var(--w))}
+.recovery .sahne:before{top:calc(17*var(--v));bottom:calc(2.4*var(--v));background:linear-gradient(90deg,#39404f 0,#7b8496 5px,#565e6e 12px,#2c3240 15px,transparent 15px,transparent calc(100% - 15px),#39404f calc(100% - 15px),#7b8496 calc(100% - 10px),#565e6e calc(100% - 3px),#2c3240 100%)}
+.recovery .sahne:after{margin-left:-9px;padding-right:18px;box-sizing:content-box;bottom:calc(1.6*var(--v));height:13px;background:linear-gradient(90deg,#4a5160 33px,transparent 33px,transparent calc(100% - 33px),#4a5160 calc(100% - 33px))}
+.recovery .anlat{position:absolute;left:calc(4*var(--v));top:max(142px,14.5*var(--v));width:var(--w);margin:0}
+.recovery .ayrinti{padding-top:20px;padding-bottom:70px}
+.pirate{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);align-items:center}
+.pirate .sahne{grid-column:2;grid-row:1}
+.pirate .sahne img{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%),linear-gradient(#000 74%,transparent 99%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 22%),linear-gradient(#000 74%,transparent 99%);mask-composite:intersect}
+.pirate .anlat{grid-column:1;grid-row:1;margin:130px 0 0;padding:0 0 0 max(40px,calc((100*var(--v) - 1160px)/2));text-align:left}
+.pirate .ada{width:clamp(250px,25*var(--v),390px);margin:0 0 calc(7*var(--v)) calc(5*var(--v))}
+.pirate h2{font-size:clamp(30px,3*var(--v),44px)}
+.pirate .kisa{margin:12px 0 22px;font-size:20px}
+.pirate .indir{margin:0}
+.pirate .ayrinti{grid-column:1/-1;width:100%;padding-top:54px;padding-bottom:190px}
+.duz{display:grid;grid-template-columns:minmax(0,54fr) minmax(0,46fr);align-items:center;gap:0 50px;padding:70px max(40px,calc((100*var(--v) - 1160px)/2)) 60px}
+.duz .anlat{padding:0}
+.duz .ayrinti{grid-column:1/-1;width:100%;max-width:none;margin:0;padding:34px 0 0}
+.siradaki{padding:70px 0 96px}
+.siradaki h2{font-size:46px}
+.siradaki .ic>p{font-size:20px}
+.kartlar{grid-template-columns:1fr 1fr;gap:64px 48px;margin-top:62px}
+.kart .altyazi{padding:26px 0 0}
+.kart h3{font-size:28px}
+.kart p{font-size:18px}
+.serit{height:48px;margin-top:-24px}
+.bant b{font-size:20px;line-height:48px;padding:1px 18px 0}
+.bant i{width:112px}
+}
+@media (min-width:1100px){
+.recovery{--w:clamp(340px,31*var(--v),700px)}
+.recovery .anlat{top:clamp(124px,12*var(--v),300px);display:block;padding:0;background:none;box-shadow:none}
+.recovery .logo{width:100%;filter:drop-shadow(0 10px 14px rgba(20,20,30,.35))}
+.recovery .pano{display:block;position:relative;margin-top:10px;padding:26px 28px 28px;border-radius:16px;background:radial-gradient(circle at 15px 15px,#c9d6e8 0 3.4px,#0a3c85 3.8px 5px,transparent 5.4px),radial-gradient(circle at calc(100% - 15px) 15px,#c9d6e8 0 3.4px,#0a3c85 3.8px 5px,transparent 5.4px),radial-gradient(circle at 15px calc(100% - 15px),#c9d6e8 0 3.4px,#0a3c85 3.8px 5px,transparent 5.4px),radial-gradient(circle at calc(100% - 15px) calc(100% - 15px),#c9d6e8 0 3.4px,#0a3c85 3.8px 5px,transparent 5.4px),#0f55b3;box-shadow:inset 0 0 0 5px #0f55b3,inset 0 0 0 8px #fff,0 14px 24px rgba(20,20,30,.34)}
+.recovery h2{font-size:clamp(23px,2.05*var(--v),44px)}
+.recovery .kisa{margin:10px 0 18px;font-size:clamp(16px,1.25*var(--v),24px)}
+.recovery .durum{margin-top:12px}
+.recovery .indir{font-size:clamp(17px,1.35*var(--v),24px)}
+}
+
+.son{position:relative}
+@media (min-width:900px){.kartlar{max-width:1240px;margin-left:auto;margin-right:auto;padding:0 40px}}</style>
 </head>
 <body>
+<header class="ust">
+<h1 class="ad">CTN App Studio</h1>
+<nav><a href="test/" data-ic="test/" data-t="testler">Testler</a><label class="dil"><span id="dilkod" aria-hidden="true">TR</span><select id="dil" aria-label="Dil"><option value="tr" lang="tr">Türkçe</option><option value="en" lang="en">English</option><option value="de" lang="de">Deutsch</option><option value="fr" lang="fr">Français</option><option value="es" lang="es">Español</option><option value="pt" lang="pt">Português</option><option value="ru" lang="ru">Русский</option><option value="pl" lang="pl">Polski</option><option value="it" lang="it">Italiano</option><option value="id" lang="id">Bahasa Indonesia</option></select></label></nav>
+<p class="soz" data-t="soz">Telefon için oyunlar yapıyoruz. Çıkanlar da sıradakiler de burada.</p>
+</header>
 <main>
-  <img class="logo" src="logo.jpg" alt="Pirate Dominion">
-  <h1>Pirate Dominion</h1>
-  <p class="lead">Filonu kur, Kraken'i salıver, 20 çağ boyunca denizlerin hâkimi ol!</p>
-  <p class="lead en" lang="en">Build your fleet, unleash the Kraken and rule the seas through 20 ages!</p>
-  <div class="links">
-    <a href="privacy.html">Gizlilik Politikası</a>
-    <a href="privacy.html#english" lang="en">Privacy Policy</a>
-  </div>
-  <footer>İletişim / Contact: <a href="mailto:ctnappstudio@gmail.com">ctnappstudio@gmail.com</a></footer>
+<section class="oyun recovery" id="recovery">
+<a class="sahne" href="https://play.google.com/store/apps/details?id=com.ctnappstudios.recoverymaster&amp;referrer=utm_source%3Dsite%26utm_medium%3Dweb%26utm_campaign%3Dctnappstudio_site" data-paket="com.ctnappstudios.recoverymaster" tabindex="-1" aria-hidden="true"><picture><source media="(min-width:900px)" srcset="studyo/recovery/sahne-genis.webp" width="2048" height="1320"><img src="studyo/recovery/sahne.webp" width="1080" height="1218" alt="" decoding="async" fetchpriority="high"></picture></a>
+<div class="anlat"><img class="logo" src="studyo/recovery/logo.webp" width="960" height="581" alt="Recovery Master" decoding="async"><div class="pano">
+<h2 data-t="recovery.ad">Çekici Oyunu: Recovery Master</h2>
+<p class="kisa" data-t="recovery.kisa">Çekici simülatörü: kazalı aracı kurtar, dedenin dükkânını büyüt. İnternetsiz!</p>
+<a class="dugme indir" href="https://play.google.com/store/apps/details?id=com.ctnappstudios.recoverymaster&amp;referrer=utm_source%3Dsite%26utm_medium%3Dweb%26utm_campaign%3Dctnappstudio_site" data-paket="com.ctnappstudios.recoverymaster" data-t="indir">Google Play’den indir</a>
+<p class="durum" id="d-com.ctnappstudios.recoverymaster" aria-live="polite"></p>
+</div></div>
+<div class="ayrinti ic">
+<p class="uzun" data-t="recovery.uzun">Telefon çalar. Yolda kalmış bir araba, devrilmiş bir minibüs, uçurumun kenarında bekleyen bir kamyonet… En yakın çekici sensin.</p>
+<ul class="ekranlar yatay"><li><figure><img src="studyo/recovery/tr-1.webp" width="1000" height="562" alt="" decoding="async" loading="lazy" data-s="studyo/recovery/{dil}-1.webp" data-d="tr en de fr es pt ru pl it id"><figcaption data-t="recovery.e0">Araca dokun, halat gitsin. Vinci çalıştır, aracı kasaya çek.</figcaption></figure></li><li><figure><img src="studyo/recovery/tr-2.webp" width="1000" height="562" alt="" decoding="async" loading="lazy" data-s="studyo/recovery/{dil}-2.webp" data-d="tr en de fr es pt ru pl it id"><figcaption data-t="recovery.e1">Dışarıdan ya da kabinin içinden sür: göstergeler, aynalar, vites ve korna elinin altında.</figcaption></figure></li><li><figure><img src="studyo/recovery/tr-3.webp" width="1000" height="562" alt="" decoding="async" loading="lazy" data-s="studyo/recovery/{dil}-3.webp" data-d="tr en de fr es pt ru pl it id"><figcaption data-t="recovery.e2">Çekicini garaja al. Boya, jant, far, tepe lambası, neon, korna.</figcaption></figure></li><li><figure><img src="studyo/recovery/tr-4.webp" width="1000" height="562" alt="" decoding="async" loading="lazy" data-s="studyo/recovery/{dil}-4.webp" data-d="tr en de fr es pt ru pl it id"><figcaption data-t="recovery.e3">Gece, gündüz, karlı zirve, çamurlu tarla, buzlu göl: şehir hep açık.</figcaption></figure></li></ul>
+<p class="ucret" data-t="ucret">Oyun ücretsizdir; reklam içerir, uygulama içi satın almalar isteğe bağlıdır.</p>
+</div>
+</section>
+<section class="oyun pirate" id="pirate">
+<div class="kiyi" aria-hidden="true"><i class="kum"></i><i class="kopuk"></i></div>
+<a class="sahne" href="https://play.google.com/store/apps/details?id=com.ctnappstudio.piratedominion&amp;referrer=utm_source%3Dsite%26utm_medium%3Dweb%26utm_campaign%3Dctnappstudio_site" data-paket="com.ctnappstudio.piratedominion" tabindex="-1" aria-hidden="true"><img src="studyo/pirate/sahne.webp" width="1200" height="1205" alt="" decoding="async" loading="lazy"></a>
+<div class="anlat"><div class="ada"><img class="logo" src="studyo/pirate/logo.webp" width="720" height="686" alt="Pirate Dominion" decoding="async" loading="lazy"></div><div class="pano">
+<h2 data-t="pirate.ad">Pirate Dominion: Gemi Savaşı</h2>
+<p class="kisa" data-t="pirate.kisa">Korsan filonu kur, dev Kraken’i avla, gemi savaşlarını kazan! İnternetsiz oyna.</p>
+<a class="dugme indir" href="https://play.google.com/store/apps/details?id=com.ctnappstudio.piratedominion&amp;referrer=utm_source%3Dsite%26utm_medium%3Dweb%26utm_campaign%3Dctnappstudio_site" data-paket="com.ctnappstudio.piratedominion" data-t="indir">Google Play’den indir</a>
+<p class="durum" id="d-com.ctnappstudio.piratedominion" aria-live="polite"></p>
+</div></div>
+<div class="ayrinti ic">
+<p class="uzun" data-t="pirate.uzun">Gemilerini denize indir, düşman filosunu batır, düşman limanını yerle bir et. Her savaş ganimet ve altın getirir: altınla gemilerini ve limanını geliştir, sonra yeni bir çağa atla!</p>
+<ul class="ekranlar dikey"><li><figure><img src="studyo/pirate/caglar.webp" width="720" height="1280" alt="" decoding="async" loading="lazy"><figcaption data-t="pirate.e0">20 çağ, 60 gemi: mızraklı sallardan geleceğin savaş gemilerine.</figcaption></figure></li><li><figure><img src="studyo/pirate/tr-1.webp" width="720" height="1280" alt="" decoding="async" loading="lazy" data-s="studyo/pirate/{dil}-1.webp" data-d="tr en es pt ru"><figcaption data-t="pirate.e1">Kraken’i salıver, göktaşı yağdır, yıldırım fırtınası çağır.</figcaption></figure></li><li><figure><img src="studyo/pirate/tr-2.webp" width="720" height="1280" alt="" decoding="async" loading="lazy" data-s="studyo/pirate/{dil}-2.webp" data-d="tr en es pt ru"><figcaption data-t="pirate.e2">Kazandığın altınla gemilerini ve limanını geliştir.</figcaption></figure></li><li><figure><img src="studyo/pirate/tr-3.webp" width="720" height="1280" alt="" decoding="async" loading="lazy" data-s="studyo/pirate/{dil}-3.webp" data-d="tr en es pt ru"><figcaption data-t="pirate.e3">16 kaptan kartını topla: her biri filonu kalıcı olarak güçlendirir.</figcaption></figure></li></ul>
+<p class="ucret" data-t="ucret">Oyun ücretsizdir; reklam içerir, uygulama içi satın almalar isteğe bağlıdır.</p>
+</div>
+</section>
+<div class="son"><div class="rihtim" aria-hidden="true"><i class="duvar"></i><i class="kopuk"></i></div>
+<section class="siradaki" id="testler">
+<div class="ic">
+<h2 data-t="sirada">Sıradaki oyunlar</h2>
+<p data-t="sirada_yazi">Bunlar daha yayında değil. Test listesine girersen herkesten önce oynar, neyi beğenmediğini bize söylersin.</p>
+<a class="dugme" href="test/" data-ic="test/" data-t="katil">Testlere katıl</a>
+</div>
+<div class="kartlar ic2">
+<article class="kart" id="titanling">
+<div class="cerceve"><a href="test/?oyun=titanling#titanling" data-ic="test/?oyun=titanling#titanling" tabindex="-1" aria-hidden="true"><img src="studyo/titanling/kapak.webp" width="1024" height="500" alt="" decoding="async" loading="lazy"></a><span class="serit" style="--aci:-4.5deg;--y:71%"><span class="bant"><b data-t="serit" aria-hidden="true">TEST AŞAMASINDA</b><i></i><b data-t="serit" aria-hidden="true">TEST AŞAMASINDA</b><i></i><b data-t="serit">TEST AŞAMASINDA</b><i></i><b data-t="serit" aria-hidden="true">TEST AŞAMASINDA</b><i></i><b data-t="serit" aria-hidden="true">TEST AŞAMASINDA</b></span></span></div>
+<div class="altyazi"><h3 data-t="titanling.ad">Titanling: Akardan Gezegene</h3><p data-t="titanling.kisa">2 milimetrelik bir akarsın. On dakika sonra Ay’la dövüşeceksin.</p><a class="bag" href="test/?oyun=titanling#titanling" data-ic="test/?oyun=titanling#titanling" data-t="dene">Bu oyunu test et</a></div>
+</article>
+<article class="kart" id="astrion">
+<div class="cerceve"><a href="test/?oyun=astrion#astrion" data-ic="test/?oyun=astrion#astrion" tabindex="-1" aria-hidden="true"><img src="studyo/astrion/kapak.webp" width="1024" height="500" alt="" decoding="async" loading="lazy"></a><span class="serit" style="--aci:4deg;--y:80%"><span class="bant"><b data-t="serit" aria-hidden="true">TEST AŞAMASINDA</b><i></i><b data-t="serit" aria-hidden="true">TEST AŞAMASINDA</b><i></i><b data-t="serit">TEST AŞAMASINDA</b><i></i><b data-t="serit" aria-hidden="true">TEST AŞAMASINDA</b><i></i><b data-t="serit" aria-hidden="true">TEST AŞAMASINDA</b></span></span></div>
+<div class="altyazi"><h3 data-t="astrion.ad">ASTRION: Eternal Kingdom</h3><p data-t="astrion.kisa">Bir kristal, altı yolcu, bir taş. Taşın adı Rıfkı.</p><a class="bag" href="test/?oyun=astrion#astrion" data-ic="test/?oyun=astrion#astrion" data-t="dene">Bu oyunu test et</a></div>
+</article>
+<article class="kart" id="lastdrop">
+<div class="cerceve"><a href="test/?oyun=lastdrop#lastdrop" data-ic="test/?oyun=lastdrop#lastdrop" tabindex="-1" aria-hidden="true"><img src="studyo/lastdrop/kapak-tr.webp" width="1024" height="500" alt="" decoding="async" loading="lazy" data-s="studyo/lastdrop/kapak-{dil}.webp" data-d="tr en"></a><span class="serit" style="--aci:-3deg;--y:86%"><span class="bant"><b data-t="serit" aria-hidden="true">TEST AŞAMASINDA</b><i></i><b data-t="serit" aria-hidden="true">TEST AŞAMASINDA</b><i></i><b data-t="serit">TEST AŞAMASINDA</b><i></i><b data-t="serit" aria-hidden="true">TEST AŞAMASINDA</b><i></i><b data-t="serit" aria-hidden="true">TEST AŞAMASINDA</b></span></span></div>
+<div class="altyazi"><h3 data-t="lastdrop.ad">Last Drop: 4x4 Dağ Tırmanışı</h3><p data-t="lastdrop.kisa">Ada hasta. İlacı olan çiçek yalnızca dağın tepesinde açıyor.</p><a class="bag" href="test/?oyun=lastdrop#lastdrop" data-ic="test/?oyun=lastdrop#lastdrop" data-t="dene">Bu oyunu test et</a></div>
+</article>
+<article class="kart" id="okeyroyale">
+<div class="cerceve"><a href="test/?oyun=okeyroyale#okeyroyale" data-ic="test/?oyun=okeyroyale#okeyroyale" tabindex="-1" aria-hidden="true"><img src="studyo/okeyroyale/kapak.webp" width="1024" height="500" alt="" decoding="async" loading="lazy"></a><span class="serit" style="--aci:5deg;--y:66%"><span class="bant"><b data-t="serit" aria-hidden="true">TEST AŞAMASINDA</b><i></i><b data-t="serit" aria-hidden="true">TEST AŞAMASINDA</b><i></i><b data-t="serit">TEST AŞAMASINDA</b><i></i><b data-t="serit" aria-hidden="true">TEST AŞAMASINDA</b><i></i><b data-t="serit" aria-hidden="true">TEST AŞAMASINDA</b></span></span></div>
+<div class="altyazi"><h3 data-t="okeyroyale.ad">Okey Royale: 101 Okey</h3><p data-t="okeyroyale.kisa">Kahvehane havasında, gerçek 3D masada 101 okey.</p><a class="bag" href="test/?oyun=okeyroyale#okeyroyale" data-ic="test/?oyun=okeyroyale#okeyroyale" data-t="dene">Bu oyunu test et</a></div>
+</article>
+</div>
+</section></div>
 </main>
+<footer class="dip">
+<div class="ic">
+<div class="yaz"><h2 data-t="yaz">Bize yaz</h2><a class="adres" href="mailto:ctnappstudio@gmail.com">ctnappstudio@gmail.com</a><a class="sayfamiz" href="https://play.google.com/store/apps/developer?id=CTN+APP+STUD%C4%B0O" rel="noopener" data-t="play">Google Play’deki sayfamız</a></div>
+<div class="gizlilik"><h2 data-t="gizlilik">Gizlilik politikaları</h2><nav><a href="recoverymaster/gizlilik.html" data-tr="recoverymaster/gizlilik.html" data-en="recoverymaster/gizlilik.html#en">Recovery Master</a><a href="privacy.html" data-tr="privacy.html" data-en="privacy.html#english">Pirate Dominion</a><a href="titanling/gizlilik.html" data-tr="titanling/gizlilik.html" data-en="titanling/privacy.html">Titanling</a><a href="astrion/privacy.html" data-tr="astrion/privacy.html" data-en="astrion/privacy.html">ASTRION</a><a href="lastdrop/gizlilik.html" data-tr="lastdrop/gizlilik.html" data-en="lastdrop/gizlilik.html#en">Last Drop</a><a href="okeyroyale/gizlilik.html" data-tr="okeyroyale/gizlilik.html" data-en="okeyroyale/privacy.html">Okey Royale</a></nav></div>
+<div class="kucuk"><p>© 2026 CTN App Studio. <span data-t="marka">Google Play, Google LLC’nin ticari markasıdır.</span></p><p>Okey Royale: <a href="https://moraazul.itch.io/animal-plushies" rel="noopener">“Animal Plushies” © MoraAzul</a>, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>. <span data-t="emek">Karakter modelleri, değiştirilerek kullanıldı</span>.</p></div>
+</div>
+</footer>
+<script>(function(){
+  var T={"tr":{"dil":"Dil","serit":"TEST AŞAMASINDA","yaz":"Bize yaz","play":"Google Play’deki sayfamız","gizlilik":"Gizlilik politikaları","marka":"Google Play, Google LLC’nin ticari markasıdır.","emek":"Karakter modelleri, değiştirilerek kullanıldı","menu":"Açılmadıysa sağ üstteki üç noktaya dokun, harici tarayıcıda aç.","baslik":"CTN App Studio · Telefon oyunları","soz":"Telefon için oyunlar yapıyoruz. Çıkanlar da sıradakiler de burada.","testler":"Testler","indir":"Google Play’den indir","ucret":"Oyun ücretsizdir; reklam içerir, uygulama içi satın almalar isteğe bağlıdır.","android":"Şimdilik yalnız Android telefonlarda.","sirada":"Sıradaki oyunlar","sirada_yazi":"Bunlar daha yayında değil. Test listesine girersen herkesten önce oynar, neyi beğenmediğini bize söylersin.","katil":"Testlere katıl","dene":"Bu oyunu test et","recovery.ad":"Çekici Oyunu: Recovery Master","recovery.kisa":"Çekici simülatörü: kazalı aracı kurtar, dedenin dükkânını büyüt. İnternetsiz!","recovery.uzun":"Telefon çalar. Yolda kalmış bir araba, devrilmiş bir minibüs, uçurumun kenarında bekleyen bir kamyonet… En yakın çekici sensin.","recovery.e0":"Araca dokun, halat gitsin. Vinci çalıştır, aracı kasaya çek.","recovery.e1":"Dışarıdan ya da kabinin içinden sür: göstergeler, aynalar, vites ve korna elinin altında.","recovery.e2":"Çekicini garaja al. Boya, jant, far, tepe lambası, neon, korna.","recovery.e3":"Gece, gündüz, karlı zirve, çamurlu tarla, buzlu göl: şehir hep açık.","pirate.ad":"Pirate Dominion: Gemi Savaşı","pirate.kisa":"Korsan filonu kur, dev Kraken’i avla, gemi savaşlarını kazan! İnternetsiz oyna.","pirate.uzun":"Gemilerini denize indir, düşman filosunu batır, düşman limanını yerle bir et. Her savaş ganimet ve altın getirir: altınla gemilerini ve limanını geliştir, sonra yeni bir çağa atla!","pirate.e0":"20 çağ, 60 gemi: mızraklı sallardan geleceğin savaş gemilerine.","pirate.e1":"Kraken’i salıver, göktaşı yağdır, yıldırım fırtınası çağır.","pirate.e2":"Kazandığın altınla gemilerini ve limanını geliştir.","pirate.e3":"16 kaptan kartını topla: her biri filonu kalıcı olarak güçlendirir.","titanling.ad":"Titanling: Akardan Gezegene","titanling.kisa":"2 milimetrelik bir akarsın. On dakika sonra Ay’la dövüşeceksin.","astrion.ad":"ASTRION: Eternal Kingdom","astrion.kisa":"Bir kristal, altı yolcu, bir taş. Taşın adı Rıfkı.","lastdrop.ad":"Last Drop: 4x4 Dağ Tırmanışı","lastdrop.kisa":"Ada hasta. İlacı olan çiçek yalnızca dağın tepesinde açıyor.","okeyroyale.ad":"Okey Royale: 101 Okey","okeyroyale.kisa":"Kahvehane havasında, gerçek 3D masada 101 okey."},"en":{"dil":"Language","serit":"IN TESTING","yaz":"Write to us","play":"Our page on Google Play","gizlilik":"Privacy policies","marka":"Google Play is a trademark of Google LLC.","emek":"Character models, modified","menu":"Nothing opened? Tap the three dots at the top right and open it in your browser.","baslik":"CTN App Studio · Games for phones","soz":"We make games for phones. What’s out and what’s coming next, all here.","testler":"Tests","indir":"Get it on Google Play","ucret":"Free to play, with ads and optional purchases.","android":"For now only on Android phones.","sirada":"Coming next","sirada_yazi":"These are not out yet. Join the test list to play them before everyone else and tell us what you don’t like.","katil":"Join the tests","dene":"Test this game","recovery.ad":"Tow Truck Sim: Recovery Master","recovery.kisa":"Tow truck simulator: rescue crashed cars, grow grandpa’s shop. Play offline!","recovery.uzun":"The phone rings. A car stuck by the road, a van on its side, a pickup waiting at the edge of a cliff… You are the closest tow truck.","recovery.e0":"Tap the wreck and the cable goes out. Run the winch and pull it onto the bed.","recovery.e1":"Drive from outside or from the driver’s seat: gauges, mirrors, gears and horn at your fingertips.","recovery.e2":"Roll your truck into the garage. Paint, rims, headlights, beacon, underglow, horn.","recovery.e3":"Day and night, snowy peaks, muddy fields, a frozen lake: the city never closes.","pirate.ad":"Pirate Dominion: Ship Battle","pirate.kisa":"Build a pirate fleet, hunt the giant Kraken and win ship battles. Play offline!","pirate.uzun":"Launch your ships, sink the enemy fleet and crush the enemy harbor. Every battle brings plunder and gold: upgrade your ships and your harbor, then evolve to a new age!","pirate.e0":"20 ages and 60 ships, from spear rafts to the warships of the future.","pirate.e1":"Unleash the Kraken, rain meteors, call a lightning storm.","pirate.e2":"Upgrade your ships and your harbor with the gold you win.","pirate.e3":"Collect 16 captain cards: each one makes your fleet stronger for good.","titanling.ad":"Titanling: Mite to Planet","titanling.kisa":"You are a mite, 2 millimeters tall. In ten minutes you will fight the Moon.","astrion.ad":"ASTRION: Eternal Kingdom","astrion.kisa":"One crystal, six travellers, one stone. The stone is called Gerald.","lastdrop.ad":"Last Drop: 4x4 Off-Road Climb","lastdrop.kisa":"Ada is sick, and her medicine blooms only at the top of the mountain.","okeyroyale.ad":"Okey Royale: 101 Okey","okeyroyale.kisa":"101 Okey at a real 3D table, with the feel of a Turkish coffeehouse."},"de":{"dil":"Sprache","serit":"IM TEST","yaz":"Schreib uns","play":"Unsere Seite bei Google Play","gizlilik":"Datenschutz","marka":"Google Play ist eine Marke von Google LLC.","emek":"Figurenmodelle, bearbeitet","menu":"Nichts passiert? Tippe oben rechts auf die drei Punkte und öffne die Seite im Browser.","baslik":"CTN App Studio · Spiele fürs Handy","soz":"Wir machen Spiele fürs Handy. Hier sind die fertigen und die, die als Nächstes kommen.","testler":"Tests","indir":"Bei Google Play laden","ucret":"Kostenlos, mit Werbung und freiwilligen Käufen.","android":"Vorerst nur für Android.","sirada":"Als Nächstes","sirada_yazi":"Diese hier sind noch nicht erschienen. Auf der Testliste spielst du sie vor allen anderen und sagst uns, was dir nicht gefällt.","katil":"Mittesten","dene":"Dieses Spiel testen","recovery.ad":"Abschlepp-Sim: Recovery Master","recovery.kisa":"Abschleppwagen-Simulator: Autos bergen, Opas Werkstatt ausbauen. Auch offline!","recovery.uzun":"Das Telefon klingelt. Ein Auto steht am Straßenrand, ein Transporter liegt auf der Seite, ein Pick-up hängt am Abgrund… Du bist der nächste Abschleppwagen.","recovery.e0":"Tippe das Wrack an und das Seil fliegt los. Starte die Winde und zieh es auf die Ladefläche.","recovery.e1":"Fahr von außen oder vom Fahrersitz aus: Anzeigen, Spiegel, Gänge und Hupe direkt vor dir.","recovery.e2":"Hol deinen Wagen in die Garage. Lack, Felgen, Scheinwerfer, Rundumleuchte, Neonlicht, Hupe.","recovery.e3":"Tag und Nacht, verschneite Gipfel, matschige Felder, ein zugefrorener See: Die Stadt hat immer offen.","pirate.ad":"Pirate Dominion: Ship Battle","pirate.kisa":"Bau eine Piratenflotte, jag den Riesenkraken und gewinne Seeschlachten. Auch offline!","pirate.uzun":"Lass deine Schiffe zu Wasser, versenke die feindliche Flotte und zerlege ihren Hafen. Jede Schlacht bringt Beute und Gold: Damit baust du Schiffe und Hafen aus und steigst ins nächste Zeitalter auf.","pirate.e0":"20 Zeitalter, 60 Schiffe: vom Floß mit Speeren bis zum Kriegsschiff der Zukunft.","pirate.e1":"Lass den Kraken los, lass Meteore regnen, ruf ein Gewitter herbei.","pirate.e2":"Bau Schiffe und Hafen mit dem erbeuteten Gold aus.","pirate.e3":"Sammle 16 Kapitänskarten: Jede macht deine Flotte dauerhaft stärker.","titanling.ad":"Titanling: Mite to Planet","titanling.kisa":"Du bist eine Milbe, 2 Millimeter groß. In zehn Minuten kämpfst du gegen den Mond.","astrion.ad":"ASTRION: Eternal Kingdom","astrion.kisa":"Ein Kristall, sechs Reisende, ein Stein. Der Stein heißt Gerald.","lastdrop.ad":"Last Drop: 4x4 Off-Road Climb","lastdrop.kisa":"Ada ist krank, und ihre Medizin blüht nur ganz oben auf dem Berg.","okeyroyale.ad":"Okey Royale: 101 Okey","okeyroyale.kisa":"101 Okey am echten 3D-Tisch, mit der Stimmung eines türkischen Kaffeehauses."},"fr":{"dil":"Langue","serit":"EN PHASE DE TEST","yaz":"Écrivez-nous","play":"Notre page sur Google Play","gizlilik":"Confidentialité","marka":"Google Play est une marque de Google LLC.","emek":"Modèles des personnages, modifiés","menu":"Rien ne s’ouvre ? Touchez les trois points en haut à droite, puis ouvrez la page dans le navigateur.","baslik":"CTN App Studio · Jeux pour téléphone","soz":"Nous faisons des jeux pour téléphone. Ceux qui sont sortis et ceux qui arrivent sont ici.","testler":"Tests","indir":"Télécharger sur Google Play","ucret":"Gratuit, avec publicités et achats facultatifs.","android":"Pour l’instant, seulement sur Android.","sirada":"Les prochains jeux","sirada_yazi":"Ceux-ci ne sont pas encore sortis. Inscrivez-vous sur la liste de test : vous y jouez avant tout le monde et vous nous dites ce qui ne va pas.","katil":"Participer aux tests","dene":"Tester ce jeu","recovery.ad":"Dépanneuse : Recovery Master","recovery.kisa":"Simulateur de dépanneuse : sauvez les autos, agrandissez le garage. Hors ligne !","recovery.uzun":"Le téléphone sonne. Une voiture en panne au bord de la route, un fourgon couché sur le côté, un pick-up au bord du vide… La dépanneuse la plus proche, c’est vous.","recovery.e0":"Touchez l’épave, le câble part. Lancez le treuil et tirez-la sur le plateau.","recovery.e1":"Conduisez de l’extérieur ou depuis la cabine : cadrans, rétroviseurs, vitesses et klaxon à portée de main.","recovery.e2":"Rentrez la dépanneuse au garage. Peinture, jantes, phares, gyrophare, néons, klaxon.","recovery.e3":"Jour et nuit, sommets enneigés, champs boueux, lac gelé : la ville ne ferme jamais.","pirate.ad":"Pirate Dominion: Ship Battle","pirate.kisa":"Montez une flotte pirate, chassez le Kraken géant et gagnez des batailles navales. Même hors ligne !","pirate.uzun":"Mettez vos navires à l’eau, coulez la flotte ennemie et rasez son port. Chaque bataille rapporte du butin et de l’or : améliorez vos navires et votre port, puis passez à l’époque suivante.","pirate.e0":"20 époques, 60 navires : des radeaux à lances aux navires de guerre du futur.","pirate.e1":"Lâchez le Kraken, faites pleuvoir des météores, appelez l’orage.","pirate.e2":"Améliorez vos navires et votre port avec l’or gagné.","pirate.e3":"Réunissez 16 cartes de capitaine : chacune renforce votre flotte pour de bon.","titanling.ad":"Titanling: Mite to Planet","titanling.kisa":"Vous êtes un acarien de 2 millimètres. Dans dix minutes, vous affronterez la Lune.","astrion.ad":"ASTRION: Eternal Kingdom","astrion.kisa":"Un cristal, six voyageurs, une pierre. La pierre s’appelle Gérald.","lastdrop.ad":"Last Drop: 4x4 Off-Road Climb","lastdrop.kisa":"Ada est malade, et la fleur qui la soigne ne pousse qu’au sommet de la montagne.","okeyroyale.ad":"Okey Royale: 101 Okey","okeyroyale.kisa":"Le 101 Okey sur une vraie table en 3D, dans l’ambiance d’un café turc."},"es":{"dil":"Idioma","serit":"EN FASE DE PRUEBA","yaz":"Escríbenos","play":"Nuestra página en Google Play","gizlilik":"Políticas de privacidad","marka":"Google Play es una marca de Google LLC.","emek":"Modelos de personajes, modificados","menu":"¿No se abrió? Toca los tres puntos arriba a la derecha y ábrelo en el navegador.","baslik":"CTN App Studio · Juegos para celular","soz":"Hacemos juegos para el celular. Aquí están los que ya salieron y los que vienen.","testler":"Pruebas","indir":"Descargar en Google Play","ucret":"Gratis, con anuncios y compras opcionales.","android":"Por ahora, solo en Android.","sirada":"Los próximos juegos","sirada_yazi":"Estos todavía no salen. Si entras en la lista de prueba, los juegas antes que nadie y nos dices qué no te gusta.","katil":"Unirme a las pruebas","dene":"Probar este juego","recovery.ad":"Juego de Grúa: Recovery Master","recovery.kisa":"Simulador de grúa: rescata autos y amplía el taller del abuelo. ¡Sin internet!","recovery.uzun":"Suena el teléfono. Un auto varado, una van volcada, una camioneta al borde del barranco… La grúa más cercana eres tú.","recovery.e0":"Toca el vehículo y el cable sale solo. Enciende el malacate y súbelo a la plataforma.","recovery.e1":"Maneja desde afuera o desde la cabina: tablero, espejos, cambios y bocina al alcance de la mano.","recovery.e2":"Mete tu grúa al garaje. Pintura, rines, faros, torreta, neón, bocina.","recovery.e3":"Día y noche, cumbres nevadas, campos con lodo, un lago helado: la ciudad nunca cierra.","pirate.ad":"Pirate Dominion: Guerra Naval","pirate.kisa":"Crea tu flota pirata, caza al Kraken y gana batallas de barcos. ¡Sin internet!","pirate.uzun":"Lanza tus barcos, hunde la flota enemiga y arrasa su puerto. Cada batalla te da botín y oro: mejora tus barcos y tu puerto, ¡y evoluciona a una nueva era!","pirate.e0":"20 eras y 60 barcos: de las balsas con lanzas a los buques de guerra del futuro.","pirate.e1":"Libera al Kraken, haz llover meteoritos, invoca una tormenta de rayos.","pirate.e2":"Mejora tus barcos y tu puerto con el oro que ganas.","pirate.e3":"Reúne 16 cartas de capitán: cada una fortalece tu flota para siempre.","titanling.ad":"Titanling: Mite to Planet","titanling.kisa":"Eres un ácaro de 2 milímetros. En diez minutos vas a pelear contra la Luna.","astrion.ad":"ASTRION: Eternal Kingdom","astrion.kisa":"Un cristal, seis viajeros, una piedra. La piedra se llama Ramón.","lastdrop.ad":"Last Drop: 4x4 Off-Road Climb","lastdrop.kisa":"Ada está enferma, y la flor que la cura solo crece en la cima de la montaña.","okeyroyale.ad":"Okey Royale: 101 Okey","okeyroyale.kisa":"101 Okey en una mesa 3D de verdad, con el ambiente de un café turco."},"pt":{"dil":"Idioma","serit":"EM FASE DE TESTES","yaz":"Fale com a gente","play":"Nossa página no Google Play","gizlilik":"Políticas de privacidade","marka":"Google Play é uma marca da Google LLC.","emek":"Modelos dos personagens, modificados","menu":"Não abriu? Toque nos três pontos no canto superior direito e abra no navegador.","baslik":"CTN App Studio · Jogos para celular","soz":"Fazemos jogos para celular. Aqui estão os que já saíram e os que vêm por aí.","testler":"Testes","indir":"Baixar no Google Play","ucret":"Grátis, com anúncios e compras opcionais.","android":"Por enquanto, só no Android.","sirada":"Os próximos jogos","sirada_yazi":"Estes ainda não saíram. Entrando na lista de teste, você joga antes de todo mundo e conta o que não gostou.","katil":"Participar dos testes","dene":"Testar este jogo","recovery.ad":"Guincho: Recovery Master","recovery.kisa":"Simulador de guincho: salve carros e amplie a oficina do vovô. Jogue offline!","recovery.uzun":"O telefone toca. Um carro parado na estrada, uma van tombada, uma picape na beira do barranco… O guincho mais perto é o seu.","recovery.e0":"Toque no veículo e o cabo vai sozinho. Ligue o guincho e puxe para a plataforma.","recovery.e1":"Dirija por fora ou de dentro da cabine: painel, espelhos, marchas e buzina ao alcance da mão.","recovery.e2":"Coloque o guincho na garagem. Pintura, rodas, faróis, giroflex, neon, buzina.","recovery.e3":"Dia e noite, picos nevados, campos de lama, um lago congelado: a cidade nunca fecha.","pirate.ad":"Pirate Dominion: Guerra Naval","pirate.kisa":"Monte sua frota pirata, cace o Kraken e vença batalhas de navios. Jogue offline!","pirate.uzun":"Lance seus navios, afunde a frota inimiga e destrua o porto inimigo. Cada batalha rende saque e ouro: melhore seus navios e seu porto e evolua para uma nova era!","pirate.e0":"20 eras e 60 navios: das jangadas com lanças aos navios de guerra do futuro.","pirate.e1":"Liberte o Kraken, faça chover meteoros, invoque uma tempestade de raios.","pirate.e2":"Melhore seus navios e seu porto com o ouro que ganhar.","pirate.e3":"Reúna 16 cartas de capitão: cada uma fortalece sua frota para sempre.","titanling.ad":"Titanling: Mite to Planet","titanling.kisa":"Você é um ácaro de 2 milímetros. Em dez minutos vai enfrentar a Lua.","astrion.ad":"ASTRION: Eternal Kingdom","astrion.kisa":"Um cristal, seis viajantes, uma pedra. A pedra se chama Geraldo.","lastdrop.ad":"Last Drop: 4x4 Off-Road Climb","lastdrop.kisa":"Ada está doente, e a flor que a cura só nasce no alto da montanha.","okeyroyale.ad":"Okey Royale: 101 Okey","okeyroyale.kisa":"101 Okey em uma mesa 3D de verdade, com o clima de um café turco."},"ru":{"dil":"Язык","serit":"ИДЁТ ТЕСТИРОВАНИЕ","yaz":"Напишите нам","play":"Наша страница в Google Play","gizlilik":"Конфиденциальность","marka":"Google Play является товарным знаком Google LLC.","emek":"Модели персонажей, изменены","menu":"Не открылось? Нажмите три точки справа вверху и откройте страницу в браузере.","baslik":"CTN App Studio · Игры для телефона","soz":"Мы делаем игры для телефона. Здесь и те, что уже вышли, и те, что скоро выйдут.","testler":"Тесты","indir":"Скачать в Google Play","ucret":"Игра бесплатная, есть реклама и покупки по желанию.","android":"Пока только на Android.","sirada":"Следующие игры","sirada_yazi":"Эти игры ещё не вышли. Запишитесь в список тестировщиков: сыграете раньше всех и расскажете нам, что не понравилось.","katil":"Стать тестировщиком","dene":"Тестировать эту игру","recovery.ad":"Эвакуатор: Recovery Master","recovery.kisa":"Симулятор эвакуатора: спасайте машины, развивайте мастерскую. Без интернета!","recovery.uzun":"Звонит телефон. Машина заглохла на обочине, фургон лежит на боку, пикап завис на краю обрыва… Ближайший эвакуатор — ваш.","recovery.e0":"Коснитесь машины, и трос сам уйдёт к ней. Включите лебёдку и затащите её на платформу.","recovery.e1":"Вид снаружи или из кабины: приборы, зеркала, передачи и сигнал под рукой.","recovery.e2":"Загоните эвакуатор в гараж. Краска, диски, фары, маячок, неон, сигнал.","recovery.e3":"День и ночь, снежные вершины, раскисшие поля, замёрзшее озеро: город открыт всегда.","pirate.ad":"Pirate Dominion: Битвы пиратов","pirate.kisa":"Собери пиратский флот, победи Кракена и выиграй бой кораблей. Без интернета!","pirate.uzun":"Отправляй корабли в бой, топи вражеский флот и громи порт противника. Каждый бой приносит добычу и золото: улучшай корабли и порт, а потом переходи в новую эпоху!","pirate.e0":"20 эпох и 60 кораблей: от плотов с копьями до боевых кораблей будущего.","pirate.e1":"Призови Кракена, обрушь метеоритный дождь, вызови грозу.","pirate.e2":"Улучшай корабли и порт на добытое золото.","pirate.e3":"Собери 16 карт капитанов: каждая навсегда усиливает флот.","titanling.ad":"Titanling: Mite to Planet","titanling.kisa":"Вы клещик ростом 2 миллиметра. Через десять минут вы сразитесь с Луной.","astrion.ad":"ASTRION: Eternal Kingdom","astrion.kisa":"Один кристалл, шесть путников, один камень. Камень зовут Джеральд.","lastdrop.ad":"Last Drop: 4x4 Off-Road Climb","lastdrop.kisa":"Ада больна, а цветок, который её вылечит, растёт только на вершине горы.","okeyroyale.ad":"Okey Royale: 101 Okey","okeyroyale.kisa":"101 окей за настоящим 3D-столом, в атмосфере турецкой кофейни."},"pl":{"dil":"Język","serit":"W FAZIE TESTÓW","yaz":"Napisz do nas","play":"Nasza strona w Google Play","gizlilik":"Polityka prywatności","marka":"Google Play jest znakiem towarowym Google LLC.","emek":"Modele postaci, zmodyfikowane","menu":"Nic się nie otworzyło? Dotknij trzech kropek w prawym górnym rogu i otwórz stronę w przeglądarce.","baslik":"CTN App Studio · Gry na telefon","soz":"Robimy gry na telefon. Są tu te, które już wyszły, i te, które wyjdą następne.","testler":"Testy","indir":"Pobierz z Google Play","ucret":"Gra jest darmowa, zawiera reklamy i opcjonalne zakupy.","android":"Na razie tylko na Androida.","sirada":"Następne gry","sirada_yazi":"Te jeszcze nie wyszły. Zapisz się na listę testerów, a zagrasz przed wszystkimi i powiesz nam, co ci się nie podoba.","katil":"Dołącz do testów","dene":"Testuj tę grę","recovery.ad":"Pomoc drogowa: Recovery Master","recovery.kisa":"Symulator lawety: ratuj auta i rozbuduj warsztat dziadka. Działa bez internetu!","recovery.uzun":"Dzwoni telefon. Auto stoi na poboczu, dostawczak leży na boku, pikap wisi na skraju urwiska… Najbliższa laweta to twoja.","recovery.e0":"Dotknij auta, a lina sama poleci. Włącz wciągarkę i wciągnij je na platformę.","recovery.e1":"Jedź z widokiem z zewnątrz albo z kabiny: zegary, lusterka, biegi i klakson pod ręką.","recovery.e2":"Wjedź lawetą do garażu. Lakier, felgi, reflektory, kogut, neony, klakson.","recovery.e3":"Dzień i noc, ośnieżone szczyty, błotniste pola, zamarznięte jezioro: miasto nigdy się nie zamyka.","pirate.ad":"Pirate Dominion: Ship Battle","pirate.kisa":"Zbuduj piracką flotę, zapoluj na wielkiego Krakena i wygrywaj bitwy morskie. Także offline!","pirate.uzun":"Woduj statki, zatapiaj flotę wroga i burz jego port. Każda bitwa daje łupy i złoto: ulepszasz za nie statki i port, a potem wchodzisz w nową epokę.","pirate.e0":"20 epok i 60 statków: od tratw z włóczniami po okręty przyszłości.","pirate.e1":"Uwolnij Krakena, spuść deszcz meteorów, wezwij burzę z piorunami.","pirate.e2":"Ulepszaj statki i port za zdobyte złoto.","pirate.e3":"Zbierz 16 kart kapitanów: każda na stałe wzmacnia twoją flotę.","titanling.ad":"Titanling: Mite to Planet","titanling.kisa":"Jesteś roztoczem i masz 2 milimetry wzrostu. Za dziesięć minut zmierzysz się z Księżycem.","astrion.ad":"ASTRION: Eternal Kingdom","astrion.kisa":"Jeden kryształ, sześcioro wędrowców, jeden kamień. Kamień ma na imię Gerald.","lastdrop.ad":"Last Drop: 4x4 Off-Road Climb","lastdrop.kisa":"Ada jest chora, a kwiat, który ją uleczy, kwitnie tylko na szczycie góry.","okeyroyale.ad":"Okey Royale: 101 Okey","okeyroyale.kisa":"101 Okey przy prawdziwym stole 3D, w klimacie tureckiej kawiarni."},"it":{"dil":"Lingua","serit":"IN FASE DI TEST","yaz":"Scrivici","play":"La nostra pagina su Google Play","gizlilik":"Privacy","marka":"Google Play è un marchio di Google LLC.","emek":"Modelli dei personaggi, modificati","menu":"Non si è aperto? Tocca i tre puntini in alto a destra e apri la pagina nel browser.","baslik":"CTN App Studio · Giochi per telefono","soz":"Facciamo giochi per il telefono. Qui trovi quelli già usciti e quelli in arrivo.","testler":"Test","indir":"Scarica da Google Play","ucret":"Gratis, con pubblicità e acquisti facoltativi.","android":"Per ora solo su Android.","sirada":"I prossimi giochi","sirada_yazi":"Questi non sono ancora usciti. Entra nella lista dei tester: ci giochi prima di tutti e ci dici cosa non ti piace.","katil":"Partecipa ai test","dene":"Prova questo gioco","recovery.ad":"Carroattrezzi: Recovery Master","recovery.kisa":"Simulatore di carro attrezzi: recupera auto, amplia l’officina. Anche offline!","recovery.uzun":"Squilla il telefono. Un’auto ferma sul ciglio, un furgone su un fianco, un pick-up sull’orlo del burrone… Il carro attrezzi più vicino è il tuo.","recovery.e0":"Tocca il mezzo e il cavo parte. Avvia il verricello e tiralo sul pianale.","recovery.e1":"Guida dall’esterno o dal posto di guida: strumenti, specchietti, marce e clacson a portata di mano.","recovery.e2":"Porta il carro attrezzi in garage. Vernice, cerchi, fari, lampeggiante, neon, clacson.","recovery.e3":"Giorno e notte, cime innevate, campi di fango, un lago ghiacciato: la città non chiude mai.","pirate.ad":"Pirate Dominion: Ship Battle","pirate.kisa":"Crea una flotta pirata, dai la caccia al Kraken gigante e vinci battaglie navali. Anche offline!","pirate.uzun":"Metti in mare le tue navi, affonda la flotta nemica e radi al suolo il suo porto. Ogni battaglia porta bottino e oro: migliora navi e porto, poi passa a una nuova era.","pirate.e0":"20 ere e 60 navi: dalle zattere con le lance alle navi da guerra del futuro.","pirate.e1":"Libera il Kraken, fai piovere meteore, evoca una tempesta di fulmini.","pirate.e2":"Migliora navi e porto con l’oro conquistato.","pirate.e3":"Raccogli 16 carte capitano: ognuna rafforza la flotta per sempre.","titanling.ad":"Titanling: Mite to Planet","titanling.kisa":"Sei un acaro di 2 millimetri. Tra dieci minuti combatterai contro la Luna.","astrion.ad":"ASTRION: Eternal Kingdom","astrion.kisa":"Un cristallo, sei viaggiatori, una pietra. La pietra si chiama Gerald.","lastdrop.ad":"Last Drop: 4x4 Off-Road Climb","lastdrop.kisa":"Ada è malata, e il fiore che la cura sboccia solo in cima alla montagna.","okeyroyale.ad":"Okey Royale: 101 Okey","okeyroyale.kisa":"101 Okey a un vero tavolo 3D, con l’atmosfera di un caffè turco."},"id":{"dil":"Bahasa","serit":"TAHAP UJI COBA","yaz":"Hubungi kami","play":"Halaman kami di Google Play","gizlilik":"Kebijakan privasi","marka":"Google Play adalah merek dagang Google LLC.","emek":"Model karakter, dimodifikasi","menu":"Tidak terbuka? Sentuh titik tiga di kanan atas, lalu buka di browser.","baslik":"CTN App Studio · Game untuk ponsel","soz":"Kami membuat game untuk ponsel. Yang sudah rilis dan yang berikutnya ada di sini.","testler":"Uji coba","indir":"Unduh di Google Play","ucret":"Gratis, berisi iklan dan pembelian opsional.","android":"Untuk saat ini hanya di Android.","sirada":"Game berikutnya","sirada_yazi":"Yang ini belum rilis. Masuk ke daftar penguji, mainkan sebelum orang lain, lalu beri tahu kami apa yang tidak kamu suka.","katil":"Ikut uji coba","dene":"Uji game ini","recovery.ad":"Mobil Derek: Recovery Master","recovery.kisa":"Simulator truk derek: selamatkan mobil, besarkan bengkel kakek. Bisa offline!","recovery.uzun":"Telepon berdering. Ada mobil mogok di pinggir jalan, van terguling, pikap di tepi jurang… Truk derek terdekat adalah milikmu.","recovery.e0":"Sentuh mobilnya, kabel langsung meluncur. Nyalakan winch dan tarik ke atas bak.","recovery.e1":"Mengemudi dari luar atau dari dalam kabin: panel, spion, gigi, dan klakson di ujung jari.","recovery.e2":"Masukkan trukmu ke garasi. Cat, velg, lampu depan, rotator, neon, klakson.","recovery.e3":"Siang dan malam, puncak bersalju, ladang berlumpur, danau beku: kota selalu buka.","pirate.ad":"Pirate Dominion: Ship Battle","pirate.kisa":"Bangun armada bajak laut, buru Kraken raksasa, dan menangkan pertempuran kapal. Bisa offline!","pirate.uzun":"Luncurkan kapalmu, tenggelamkan armada musuh, dan hancurkan pelabuhannya. Setiap pertempuran memberi jarahan dan emas: tingkatkan kapal dan pelabuhanmu, lalu naik ke zaman baru.","pirate.e0":"20 zaman dan 60 kapal: dari rakit bertombak sampai kapal perang masa depan.","pirate.e1":"Lepaskan Kraken, turunkan hujan meteor, panggil badai petir.","pirate.e2":"Tingkatkan kapal dan pelabuhanmu dengan emas jarahan.","pirate.e3":"Kumpulkan 16 kartu kapten: tiap kartu memperkuat armadamu selamanya.","titanling.ad":"Titanling: Mite to Planet","titanling.kisa":"Kamu seekor tungau setinggi 2 milimeter. Sepuluh menit lagi kamu melawan Bulan.","astrion.ad":"ASTRION: Eternal Kingdom","astrion.kisa":"Satu kristal, enam pengembara, sebuah batu. Nama batunya Budi.","lastdrop.ad":"Last Drop: 4x4 Off-Road Climb","lastdrop.kisa":"Ada sakit, dan bunga obatnya hanya mekar di puncak gunung.","okeyroyale.ad":"Okey Royale: 101 Okey","okeyroyale.kisa":"101 Okey di meja 3D sungguhan, dengan suasana kedai kopi Turki."}},O=[{"k":"titanling","a":"Titanling"},{"k":"astrion","a":"ASTRION"},{"k":"lastdrop","a":"Last Drop","t":1},{"k":"okeyroyale","a":"Okey Royale","t":1}],d=document,ua=navigator.userAgent||'',from=d.referrer||'',KOK='';
+  var android=/Android/i.test(ua),meta=/Instagram|FBAN|FBAV|FB_IAB/i.test(ua);
+  function each(s,f){[].forEach.call(d.querySelectorAll(s),f);}
+
+  // language: the one asked for in the address, else the phone's; English for the rest of the world
+  var ask=/[?&]dil=([a-z]{2})/.exec(location.search),pick=/[?&]oyun=([a-z]+)/.exec(location.search);
+  var l=(ask?ask[1]:((navigator.languages&&navigator.languages[0])||navigator.language||'tr')).toLowerCase().slice(0,2);
+  if(l==='in')l='id';
+  if(!T[l])l='en';
+  var chosen=!!ask;
+
+  // which app brought the visitor: one word for Play Console's own report, nothing about the person
+  var app=/Instagram/i.test(ua)||/instagram/i.test(from)?'instagram'
+         :/FBAN|FBAV|FB_IAB/i.test(ua)||/facebook/i.test(from)?'facebook'
+         :/musical_ly|TikTok|Bytedance/i.test(ua)||/tiktok/i.test(from)?'tiktok'
+         :/youtube/i.test(from)?'youtube':'site';
+  var ref='&referrer='+encodeURIComponent('utm_source='+app+'&utm_medium='+(app==='site'?'web':'social')+'&utm_campaign=ctnappstudio_site');
+
+  function mail(only){
+    var t=T[l],g=O.filter(function(o){return only?o.k===only:(l==='tr'||!o.t);}).map(function(o){return o.a;}).join(', ');
+    return {s:t.konu,b:t.govde.replace('{oyunlar}',g)};
+  }
+  function mailto(only){var m=mail(only);return 'mailto:ctnappstudio@gmail.com?subject='+encodeURIComponent(m.s)+'&body='+encodeURIComponent(m.b.replace(/\n/g,'\r\n'));}
+
+  function show(){
+    var t=T[l];
+    d.documentElement.lang=l;d.title=t.baslik;
+    each('[data-t]',function(e){var v=t[e.getAttribute('data-t')];if(v)e.textContent=v;});
+    each('[data-s]',function(e){
+      var ls=e.getAttribute('data-d').split(' '),s=e.getAttribute('data-s').replace('{dil}',ls.indexOf(l)<0?'en':l);
+      if(e.getAttribute('src')!==s)e.src=s;
+    });
+    each('[data-tr]',function(e){e.href=e.getAttribute(l==='tr'?'data-tr':'data-en');});
+    each('[data-ic]',function(e){var h=e.getAttribute('data-ic');e.href=chosen?h.replace(/(\?|$)/,function(a){return '?dil='+l+(a?'&':'');}):h;});
+    d.getElementById('dilkod').textContent=l.toUpperCase();
+    var s=d.getElementById('dil');s.value=l;s.setAttribute('aria-label',t.dil);
+    each('[data-posta]',function(e){e.href=mailto(e.getAttribute('data-posta')||(pick&&pick[1]));});
+    each('[data-gmail]',function(e){var m=mail(pick&&pick[1]);e.href='https://mail.google.com/mail/?view=cm&fs=1&to=ctnappstudio@gmail.com&su='+encodeURIComponent(m.s)+'&body='+encodeURIComponent(m.b);});
+    each('.durum',function(e){e.textContent=android?'':t.android;});
+  }
+  show();
+  d.getElementById('dil').addEventListener('change',function(){
+    l=this.value;chosen=true;
+    try{history.replaceState(null,'',location.pathname+'?dil='+l+(pick?'&oyun='+pick[1]:'')+location.hash);}catch(x){}
+    show();
+  });
+
+  // Google Play. Inside Instagram and Facebook the first tap may open nothing: then the button asks for the store by name,
+  // and the line under it points at the browser's menu.
+  function store(e,url,say){
+    e.href=url;
+    if(!android||!meta)return;
+    e.addEventListener('click',function(){
+      setTimeout(function(){
+        if(d.visibilityState==='hidden')return;
+        if(say)say.textContent=T[l].menu;
+        e.href='intent://'+url.replace(/^https:\/\//,'')+'#Intent;scheme=https;package=com.android.vending;S.browser_fallback_url='+encodeURIComponent(url)+';end';
+      },2500);
+    });
+  }
+  each('[data-paket]',function(e){
+    var p=e.getAttribute('data-paket'),say=d.getElementById('d-'+p);
+    if(e.hasAttribute('data-test'))store(e,android?'https://play.google.com/store/apps/details?id='+p:'https://play.google.com/apps/testing/'+p,say);
+    else store(e,'https://play.google.com/store/apps/details?id='+p+ref,say);
+  });
+  if(android)each('.olmadi',function(e){e.hidden=false;});
+
+  each('.islem [data-posta]',function(e){
+    e.addEventListener('click',function(){
+      var say=e.parentNode.parentNode.querySelector('.tdurum');
+      setTimeout(function(){if(d.visibilityState!=='hidden'&&say)say.textContent=T[l].acilmadi;},1500);
+    });
+  });
+
+  var k=d.getElementById('kopya');
+  if(k)k.addEventListener('click',function(){
+    function done(){k.textContent=T[l].kopyalandi;setTimeout(function(){k.textContent=T[l].kopya;},2200);}
+    function old(){var a=d.createElement('textarea');a.value='ctnappstudio@gmail.com';a.style.position='fixed';a.style.opacity='0';d.body.appendChild(a);a.select();try{if(d.execCommand('copy'))done();}catch(x){}d.body.removeChild(a);}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText('ctnappstudio@gmail.com').then(done,old);else old();
+  });
+})();</script>
 </body>
 </html>
