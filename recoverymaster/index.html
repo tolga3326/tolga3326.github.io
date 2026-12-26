@@ -3,24 +3,111 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CTN App Studios · Recovery Master</title>
-<style>:root{color-scheme:light dark;--bg:#f5f6fa;--fg:#1b2030;--muted:#5b6478;--accent:#c76d00;--card:#fff;--line:#e2e5ee}@media (prefers-color-scheme:dark){:root{--bg:#0e121a;--fg:#e6e9f0;--muted:#9aa3b5;--accent:#ffa22e;--card:#171c28;--line:#273042}}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}main{max-width:780px;margin:0 auto;padding:20px 16px 56px}nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}nav a{color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px}article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 22px 22px;margin:0 0 22px}h1{font-size:26px;line-height:1.25;margin:18px 0 6px}h2{font-size:18px;color:var(--accent);margin:22px 0 6px}.meta{color:var(--muted);margin:0 0 8px}ul{padding-left:22px}a{color:var(--accent);overflow-wrap:anywhere}footer{color:var(--muted);font-size:14px;text-align:center}</style>
+<title>Çekici Oyunu: Recovery Master</title>
+<meta name="description" content="Çekici simülatörü: kazalı aracı kurtar, dedenin dükkânını büyüt. İnternetsiz!">
+<meta name="theme-color" content="#151b31">
+<link rel="canonical" href="https://tolga3326.github.io/recoverymaster/">
+<link rel="icon" type="image/png" href="gorsel/simge.png">
+<link rel="apple-touch-icon" href="gorsel/simge.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CTN App Studios">
+<meta property="og:url" content="https://tolga3326.github.io/recoverymaster/">
+<meta property="og:title" content="Çekici Oyunu: Recovery Master">
+<meta property="og:description" content="Çekici simülatörü: kazalı aracı kurtar, dedenin dükkânını büyüt. İnternetsiz!">
+<meta property="og:image" content="https://tolga3326.github.io/recoverymaster/gorsel/kart.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Font: Overpass (Red Hat), SIL Open Font License 1.1, cut down to the letters used here -->
+<style>@font-face{font-family:Tabela;src:url(gorsel/yazi-kalin.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:Tabela;src:url(gorsel/yazi.woff2) format("woff2");font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#151b31;color:#e9ecf6;font:700 17px/1.45 Tabela,"Segoe UI",Roboto,system-ui,sans-serif}
+.kapak{display:block;width:100%;max-width:860px;height:auto;margin:0 auto;aspect-ratio:1024/500;background:#2f7fd0}
+.tabela{position:relative;max-width:560px;margin:-22px auto 0;padding:36px 30px 32px;background:#f8b91d;color:#1c2442;border-radius:26px;text-align:center;box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.tabela:before,.tabela:after{content:"";position:absolute;pointer-events:none}
+.tabela:before{inset:9px;border:3px solid #cf3222;border-radius:19px}
+.tabela:after{inset:16px;border:1.5px solid #1c2442;border-radius:13px}
+h1{margin:0 0 10px;font-size:27px;line-height:1.12;font-weight:900;letter-spacing:-.01em;text-wrap:balance}
+.soz{margin:0 0 20px;text-wrap:pretty}
+.indir{display:block;padding:17px 14px 15px;border-radius:12px;background:#cf2f1f;color:#fff8e6;font-size:21px;font-weight:900;line-height:1.15;text-decoration:none;box-shadow:0 5px 0 #1c2442;-webkit-tap-highlight-color:transparent}
+.indir:active{transform:translateY(3px);box-shadow:0 2px 0 #1c2442}
+a:focus-visible{outline:3px solid #1c2442;outline-offset:3px}
+.durum{margin:16px 0 0;min-height:1.45em}
+.ucret{margin:6px 0 0;font-size:14px;line-height:1.4}
+.ekranlar{display:flex;gap:12px;max-width:1180px;margin:0 auto;padding:26px 20px 8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;scrollbar-width:none}
+.ekranlar::-webkit-scrollbar{display:none}
+.ekranlar img{flex:none;width:min(84vw,540px);height:auto;aspect-ratio:16/9;border-radius:10px;background:#222b4a;scroll-snap-align:center}
+footer{max-width:560px;margin:0 auto;padding:18px 20px 40px;text-align:center;color:#aab3cf;font-size:15px}
+footer .son{margin:0 0 18px;color:#f8b91d;font-size:20px;font-weight:900;line-height:1.25;text-wrap:balance}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;margin:0 0 10px}
+footer a{color:#e9ecf6;text-underline-offset:3px;padding:8px 0}
+footer a:focus-visible{outline-color:#f8b91d}
+footer p{margin:0}
+@media (min-width:900px){.ekranlar{display:grid;grid-template-columns:1fr 1fr;max-width:860px;overflow:visible;gap:16px;padding-top:34px}.ekranlar img{width:100%}h1{font-size:32px}.tabela{margin-top:-34px}}
+@media (prefers-reduced-motion:reduce){.indir:active{transform:none}}</style>
 </head>
 <body>
-<main>
-<article>
-<h1>CTN App Studios</h1>
-<p class="meta">Mobil oyunlar · Mobile games</p>
-<h2>Recovery Master</h2>
-<p>Şehirde ve dağ yollarında kaza yapmış, şarampole düşmüş ya da yolda kalmış araçları çekicinle kurtar.<br>Recover crashed, stuck and broken-down vehicles with your tow truck, in the city and on mountain roads.</p>
-<ul>
-<li><a href="gizlilik.html">Gizlilik Politikası · Privacy Policy</a></li>
-<li><a href="kosullar.html">Kullanım Koşulları · Terms of Use</a></li>
-<li><a href="https://play.google.com/store/apps/details?id=com.ctnappstudios.recoverymaster">Google Play</a></li>
-</ul>
-<p>İletişim · Contact: <a href="mailto:ctnappstudio@gmail.com">ctnappstudio@gmail.com</a></p>
-</article>
-<footer>© 2026 CTN App Studios · <a href="mailto:ctnappstudio@gmail.com">ctnappstudio@gmail.com</a></footer>
+<img class="kapak" src="gorsel/kapak.webp" width="1024" height="500" alt="Recovery Master" fetchpriority="high">
+<main class="tabela">
+<h1 data-t="name">Çekici Oyunu: Recovery Master</h1>
+<p class="soz" data-t="lead">Telefon çalar. Yolda kalmış bir araba, devrilmiş bir minibüs, uçurumun kenarında bekleyen bir kamyonet… En yakın çekici sensin.</p>
+<a class="indir" id="indir" data-t="get" href="https://play.google.com/store/apps/details?id=com.ctnappstudios.recoverymaster&amp;referrer=utm_source%3Dsite%26utm_medium%3Dweb%26utm_campaign%3Drecoverymaster_site">Google Play&#x27;den indir</a>
+<p class="durum" id="durum" aria-live="polite"></p>
+<p class="ucret" data-t="price">Oyun ücretsizdir; reklam içerir, uygulama içi satın almalar isteğe bağlıdır.</p>
 </main>
+<section class="ekranlar" id="ekranlar" aria-label="Oyundan görüntüler">
+<img alt="" width="1080" height="608" loading="lazy" decoding="async">
+<img alt="" width="1080" height="608" loading="lazy" decoding="async">
+<img alt="" width="1080" height="608" loading="lazy" decoding="async">
+<img alt="" width="1080" height="608" loading="lazy" decoding="async">
+</section>
+<footer>
+<p class="son" data-t="last">Dükkânın kapısı açık. İlk iş seni bekliyor.</p>
+<nav><a href="gizlilik.html" data-t="privacy">Gizlilik</a><a href="kosullar.html" data-t="terms">Koşullar</a><a href="mailto:ctnappstudio@gmail.com" data-t="contact">İletişim</a></nav>
+<p>© 2026 CTN App Studios</p>
+</footer>
+<script>(function(){
+  var T={"tr":{"get":"Google Play'den indir","going":"Google Play açılıyor…","stuck":"Açılmadıysa düğmeye dokun.","menu":"Açılmadıysa sağ üstteki üç noktaya dokun, harici tarayıcıda aç.","only":"Oyun şimdilik yalnız Android telefonlarda.","privacy":"Gizlilik","terms":"Koşullar","contact":"İletişim","pics":"Oyundan görüntüler","name":"Çekici Oyunu: Recovery Master","short":"Çekici simülatörü: kazalı aracı kurtar, dedenin dükkânını büyüt. İnternetsiz!","lead":"Telefon çalar. Yolda kalmış bir araba, devrilmiş bir minibüs, uçurumun kenarında bekleyen bir kamyonet… En yakın çekici sensin.","last":"Dükkânın kapısı açık. İlk iş seni bekliyor.","price":"Oyun ücretsizdir; reklam içerir, uygulama içi satın almalar isteğe bağlıdır."},"en":{"get":"Get it on Google Play","going":"Opening Google Play…","stuck":"If it didn't open, tap the button.","menu":"Nothing opened? Tap the three dots at the top right and open it in your browser.","only":"For now the game is only on Android phones.","privacy":"Privacy","terms":"Terms","contact":"Contact","pics":"Pictures from the game","name":"Tow Truck Sim: Recovery Master","short":"Tow truck simulator: rescue crashed cars, grow grandpa's shop. Play offline!","lead":"The phone rings. A car stuck by the road, a van on its side, a pickup waiting at the edge of a cliff… You are the closest tow truck.","last":"The shop is open. Your first job is waiting.","price":"Free to play, with ads and optional purchases."},"de":{"get":"Bei Google Play laden","going":"Google Play wird geöffnet…","stuck":"Nichts passiert? Tippe auf den Knopf.","menu":"Nichts passiert? Tippe oben rechts auf die drei Punkte und öffne die Seite im Browser.","only":"Das Spiel gibt es vorerst nur für Android.","privacy":"Datenschutz","terms":"Bedingungen","contact":"Kontakt","pics":"Bilder aus dem Spiel","name":"Abschlepp-Sim: Recovery Master","short":"Abschleppwagen-Simulator: Autos bergen, Opas Werkstatt ausbauen. Auch offline!","lead":"Das Telefon klingelt. Ein Auto steht am Straßenrand, ein Transporter liegt auf der Seite, ein Pick-up hängt am Abgrund… Du bist der nächste Abschleppwagen.","last":"Die Werkstatt ist offen. Dein erster Auftrag wartet.","price":"Kostenlos, mit Werbung und freiwilligen Käufen."},"fr":{"get":"Télécharger sur Google Play","going":"Ouverture de Google Play…","stuck":"Si rien ne s'ouvre, touchez le bouton.","menu":"Rien ne s'ouvre ? Touchez les trois points en haut à droite, puis ouvrez la page dans le navigateur.","only":"Pour l'instant, le jeu n'existe que sur Android.","privacy":"Confidentialité","terms":"Conditions","contact":"Contact","pics":"Images du jeu","name":"Dépanneuse : Recovery Master","short":"Simulateur de dépanneuse : sauvez les autos, agrandissez le garage. Hors ligne !","lead":"Le téléphone sonne. Une voiture en panne au bord de la route, un fourgon couché sur le côté, un pick-up au bord du vide… La dépanneuse la plus proche, c'est vous.","last":"Le garage est ouvert. Votre premier dépannage vous attend.","price":"Gratuit, avec publicités et achats facultatifs."},"es":{"get":"Descargar en Google Play","going":"Abriendo Google Play…","stuck":"Si no se abrió, toca el botón.","menu":"¿No se abrió? Toca los tres puntos arriba a la derecha y ábrelo en el navegador.","only":"Por ahora el juego está solo en Android.","privacy":"Privacidad","terms":"Condiciones","contact":"Contacto","pics":"Imágenes del juego","name":"Juego de Grúa: Recovery Master","short":"Simulador de grúa: rescata autos y amplía el taller del abuelo. ¡Sin internet!","lead":"Suena el teléfono. Un auto varado, una van volcada, una camioneta al borde del barranco… La grúa más cercana eres tú.","last":"El taller está abierto. Tu primer rescate te espera.","price":"Gratis, con anuncios y compras opcionales."},"pt":{"get":"Baixar no Google Play","going":"Abrindo o Google Play…","stuck":"Se não abriu, toque no botão.","menu":"Não abriu? Toque nos três pontos no canto superior direito e abra no navegador.","only":"Por enquanto o jogo é só para Android.","privacy":"Privacidade","terms":"Termos","contact":"Contato","pics":"Imagens do jogo","name":"Guincho: Recovery Master","short":"Simulador de guincho: salve carros e amplie a oficina do vovô. Jogue offline!","lead":"O telefone toca. Um carro parado na estrada, uma van tombada, uma picape na beira do barranco… O guincho mais perto é o seu.","last":"A oficina está aberta. O primeiro serviço espera por você.","price":"Grátis, com anúncios e compras opcionais."},"ru":{"get":"Скачать в Google Play","going":"Открываем Google Play…","stuck":"Если не открылось, нажмите кнопку.","menu":"Не открылось? Нажмите три точки справа вверху и откройте страницу в браузере.","only":"Пока игра есть только на Android.","privacy":"Конфиденциальность","terms":"Условия","contact":"Контакты","pics":"Кадры из игры","name":"Эвакуатор: Recovery Master","short":"Симулятор эвакуатора: спасайте машины, развивайте мастерскую. Без интернета!","lead":"Звонит телефон. Машина заглохла на обочине, фургон лежит на боку, пикап завис на краю обрыва… Ближайший эвакуатор — ваш.","last":"Мастерская открыта. Первый вызов ждёт.","price":"Игра бесплатная, есть реклама и покупки по желанию."},"pl":{"get":"Pobierz z Google Play","going":"Otwieramy Google Play…","stuck":"Jeśli się nie otworzyło, dotknij przycisku.","menu":"Nic się nie otworzyło? Dotknij trzech kropek w prawym górnym rogu i otwórz stronę w przeglądarce.","only":"Na razie gra jest tylko na Androida.","privacy":"Prywatność","terms":"Warunki","contact":"Kontakt","pics":"Obrazy z gry","name":"Pomoc drogowa: Recovery Master","short":"Symulator lawety: ratuj auta i rozbuduj warsztat dziadka. Działa bez internetu!","lead":"Dzwoni telefon. Auto stoi na poboczu, dostawczak leży na boku, pikap wisi na skraju urwiska… Najbliższa laweta to twoja.","last":"Warsztat otwarty. Pierwsze zlecenie czeka.","price":"Gra jest darmowa, zawiera reklamy i opcjonalne zakupy."},"it":{"get":"Scarica da Google Play","going":"Apertura di Google Play…","stuck":"Se non si è aperto, tocca il pulsante.","menu":"Non si è aperto? Tocca i tre puntini in alto a destra e apri la pagina nel browser.","only":"Per ora il gioco è solo su Android.","privacy":"Privacy","terms":"Condizioni","contact":"Contatti","pics":"Immagini dal gioco","name":"Carroattrezzi: Recovery Master","short":"Simulatore di carro attrezzi: recupera auto, amplia l'officina. Anche offline!","lead":"Squilla il telefono. Un'auto ferma sul ciglio, un furgone su un fianco, un pick-up sull'orlo del burrone… Il carro attrezzi più vicino è il tuo.","last":"L'officina è aperta. Il primo intervento ti aspetta.","price":"Gratis, con pubblicità e acquisti facoltativi."},"id":{"get":"Unduh di Google Play","going":"Membuka Google Play…","stuck":"Kalau tidak terbuka, sentuh tombolnya.","menu":"Tidak terbuka? Sentuh titik tiga di kanan atas, lalu buka di browser.","only":"Untuk saat ini gamenya hanya ada di Android.","privacy":"Privasi","terms":"Ketentuan","contact":"Kontak","pics":"Gambar dari game","name":"Mobil Derek: Recovery Master","short":"Simulator truk derek: selamatkan mobil, besarkan bengkel kakek. Bisa offline!","lead":"Telepon berdering. Ada mobil mogok di pinggir jalan, van terguling, pikap di tepi jurang… Truk derek terdekat adalah milikmu.","last":"Bengkel sudah buka. Pekerjaan pertamamu menunggu.","price":"Gratis, berisi iklan dan pembelian opsional."}};
+  var ua=navigator.userAgent||'',from=document.referrer||'',d=document;
+  var l=((navigator.languages&&navigator.languages[0])||navigator.language||'tr').toLowerCase().slice(0,2);
+  var ask=/[?&]dil=([a-z]{2})/.exec(location.search);
+  if(ask)l=ask[1];
+  if(l==='in')l='id';
+  if(!T[l])l='en';
+  var t=T[l];
+  d.documentElement.lang=l;d.title=t.name;
+  [].forEach.call(d.querySelectorAll('[data-t]'),function(e){e.textContent=t[e.getAttribute('data-t')]});
+  var strip=d.getElementById('ekranlar');
+  strip.setAttribute('aria-label',t.pics);
+  [].forEach.call(strip.children,function(e,i){e.src='gorsel/'+(l==='tr'?'tr':'en')+(i+1)+'.webp'});
+
+  // Which app brought the visitor: a word for Play Console's own report, nothing about the person.
+  var app=/Instagram/i.test(ua)||/instagram/i.test(from)?'instagram'
+         :/FBAN|FBAV|FB_IAB/i.test(ua)||/facebook/i.test(from)?'facebook'
+         :/musical_ly|TikTok|Bytedance/i.test(ua)||/tiktok/i.test(from)?'tiktok'
+         :/youtube/i.test(from)?'youtube':'site';
+  var go='https://play.google.com/store/apps/details?id=com.ctnappstudios.recoverymaster&referrer='+encodeURIComponent('utm_source='+app+'&utm_medium='+(app==='site'?'web':'social')+'&utm_campaign=recoverymaster_site');
+  var b=d.getElementById('indir'),say=d.getElementById('durum'),android=/Android/i.test(ua);
+  b.href=go;
+  if(!android){say.textContent=t.only;return;}
+
+  // Instagram and Facebook keep the first address in their own browser; one the page sends the visitor on to is handed to
+  // the store. If nothing opened, the button asks for the store by name, and then the line points at the browser's menu.
+  var meta=/Instagram|FBAN|FBAV|FB_IAB/i.test(ua),inner=meta||/musical_ly|TikTok|Bytedance|; wv\)/i.test(ua),been=false;
+  var named='intent://'+go.replace(/^https:\/\//,'')+'#Intent;scheme=https;package=com.android.vending;S.browser_fallback_url='+encodeURIComponent(go)+';end';
+  function here(){return d.visibilityState!=='hidden';}
+  function stuck(){say.textContent=t.stuck;if(meta)b.href=named;}
+  if(inner)b.addEventListener('click',function(){
+    setTimeout(function(){if(here()){say.textContent=t.menu;b.href=go;}},2500);
+  });
+  if(from.indexOf(location.protocol+'//'+location.host+'/')===0)return;
+  try{been=!!sessionStorage.getItem('play');sessionStorage.setItem('play','1');}catch(e){}
+  if(been){stuck();return;}
+  say.textContent=t.going;
+  setTimeout(function(){if(inner)location.href=go;else location.replace(go);},700);
+  setTimeout(function(){if(here())stuck();},4000);
+})();</script>
 </body>
 </html>
