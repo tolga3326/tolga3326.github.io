@@ -8,7 +8,7 @@
 </head>
 <body>
 <h1>Okey Royale — Privacy Policy</h1>
-<p class="muted">Last updated: 29 November 2026 · <a href="gizlilik.html">Türkçe</a> (the Turkish text prevails)</p>
+<p class="muted">Last updated: 29 December 2026 · <a href="gizlilik.html">Türkçe</a> (the Turkish text prevails)</p>
 <div class="box">
 <p><b>Data controller and contact:</b> CTN App Studios · <a href="mailto:ctnappstudio@gmail.com">ctnappstudio@gmail.com</a></p>
 </div>
@@ -17,15 +17,18 @@
 <p>Okey Royale is a 101 okey game. You can play as a guest or sign in with Google or email to add friends and keep your progress; even as a guest, Firebase creates a random account ID for you. The game does not ask for your phone number, contacts, photos or precise location. Chips are virtual play money: they can be bought through Google Play but cannot be cashed out, transferred to other players or exchanged for anything real. There is no real-money gambling.</p>
 
 <h2>2. On your device</h2>
-<p>Your nickname, level and chips, league points, settings, character and cosmetics, quest, reward and ad counters, the players you muted, a random game-generated device ID (not the hardware ID), your VIP time and paid Google Play order IDs. Uninstalling the game removes this copy.</p>
+<p>Your nickname, level and chips, league points, settings, character and cosmetics, quest, reward and ad counters, your records and last ten matches (with the names at the table), your first steps (lesson, first table, first match, calling a friend), the players you muted, a random game-generated device ID (not the hardware ID), your VIP time and paid Google Play order IDs. Uninstalling the game removes this copy.</p>
+<p><b>Notices:</b> if you allow them, the game shows at most one notice a day while it is closed (the kahveci's treat is ready, or this week's league ends tonight). Your phone keeps the time for them itself; nothing is sent to our server or any other service for this. Turn them off any time in AYARLAR &gt; Bildirimler or in Android's settings.</p>
 
 <h2>3. Account, friends and cloud save</h2>
 <p>Sign-in uses Google <b>Firebase Authentication</b> (guest: a random ID; Google: your Google account ID, email and name; email: your email and password, which we never see). Firebase also processes your IP address for security.</p>
-<p>Our game server keeps, for signed-in players: the account ID, public player ID and nickname, character, level, sign-in type, when the account was created and last seen, friends, friend requests and blocks. Other players only see your nickname, character, level and whether you are online.</p>
+<p>Our game server keeps, for signed-in players: the account ID, public player ID and nickname, character, level, sign-in type, when the account was created and last seen, friends, friend requests and blocks, the account's place in sign-up order, the league, the last chip balance and the totals of chips bought and won at offline tables as the game reports them, a record of gift chips sent by the team, your first steps (finished the lesson, sat at a first table, finished a first match, called a friend) and when, on which of the account's first 64 days you played, and, if an invite link brought you, the ID of the player who called you and how many players your own link brought. We use these to deliver welcome, invite and support gifts, to notice cheating, and to see where new players get stuck so that we can fix it. Other players only see your nickname, character, level and whether you are online.</p>
+<p><b>Daily totals:</b> for each day the server keeps three numbers without saying whose they are: on how many phones the game was opened for the first time, how many players came, and the total time played. The first start is reported once, with no name, no ID and nothing about your phone.</p>
 <p>When signed in (including as a guest), your whole progress record from section 2 is stored in Google <b>Cloud Firestore</b> (Frankfurt, Germany) in a record only your account can read or write. It holds no email, password or location.</p>
 
 <h2>4. Online tables and chat</h2>
-<p>At an online table the server receives your nickname, character and cosmetics, level, the random device ID, your player ID and sign-in token when signed in, your moves and your table chat, and sees your IP address while connected. Chat is only relayed to the table and not stored; insults and links are masked. The server's technical logs may contain nicknames, table codes and times; they are used only to fix problems, are not shared and are kept for at most 30 days.</p>
+<p>At an online table the server receives your nickname, character and cosmetics, level, the random device ID, your player ID and sign-in token when signed in, your moves and your table chat, and sees your IP address while connected. If you call a friend with a link, the link carries the room's code and your public player ID; when your friend installs the game from it, the game reads these two once from Google Play at its first start, to take them to your room and to give you both gift chips after their first match. Chat is only relayed to the table; insults and links are masked. So that a report can include them, the server keeps each table's last 30 lines in memory only, while the table is open, and drops them when it closes. The server's technical logs may contain nicknames, table codes and times; they are used only to fix problems, are not shared and are kept for at most 30 days.</p>
+<p><b>Reports and sanctions:</b> when you report a player at the table (ŞİKAYET ET), the server records the reason and time, the table code, both players' nicknames, player IDs and random device IDs, and the table's last chat lines (up to 30). Reports are used only to review rule breaks, are not shared and are kept for at most 90 days. A player who breaks the rules may have their chat closed or be removed from online play; their player ID or device ID is then kept on a ban list, with the reason and the end date, for as long as the sanction lasts. Rules: <a href="kosullar.html">Terms of use (Turkish)</a>.</p>
 
 <h2>5. Purchases</h2>
 <p>Chip packs, the starter pack and the VIP subscription are sold through <b>Google Play</b>; Google handles the payment and we never see your card. We receive the product, order ID, receipt and whether VIP is active, only to grant each purchase once. Purchases go through <b>Unity Technologies</b>' purchasing library (Unity IAP), which sends the purchase (product, order ID, receipt) and device details (model, OS, language, app version, Unity install ID) to Unity (<a href="https://unity.com/legal/privacy-policy">Unity privacy policy</a>). VIP renews automatically; cancel any time in Google Play &gt; Payments &amp; subscriptions &gt; Subscriptions.</p>
@@ -37,7 +40,7 @@
 <p>The game engine (<b>Unity</b>) may send a technical report (device model, OS, error log) to Unity when the game crashes or hangs, and Google Play collects crash reports under its own policy. These reports hold no name, email or progress.</p>
 
 <h2>8. Security and retention</h2>
-<p>All connections are encrypted (HTTPS and secure WebSocket). Each cloud-save record can only be read and written by its own account. Account, friend data and cloud save are kept until you delete your account; deletion is immediate on our server and backups are cleared within 30 days. Chat is not stored; technical logs are kept for at most 30 days.</p>
+<p>All connections are encrypted (HTTPS and secure WebSocket). Each cloud-save record can only be read and written by its own account. Account, friend data and cloud save are kept until you delete your account; deletion is immediate on our server and backups are cleared within 30 days. Chat is not stored permanently (the last 30 lines of an open table are held in memory); reports are kept for at most 90 days, even after an account is deleted; ban list entries for as long as the sanction lasts; technical logs for at most 30 days; the daily totals, which belong to no one, for at most 400 days.</p>
 
 <h2>9. Service providers and transfers</h2>
 <p>Your data is processed on servers outside Turkey by these providers, as needed to run the game: Google (Firebase Authentication, Cloud Firestore in Frankfurt, AdMob, Google Play), Unity Technologies (purchasing library, crash reports) and Oracle Cloud (Frankfurt), where our game server runs. We do not sell your data.</p>
@@ -48,6 +51,6 @@
 <h2>11. Children</h2>
 <p>The game is rated 18+ and is not directed at children. We do not knowingly collect data from children.</p>
 
-<p class="muted"><a href="./">Okey Royale</a></p>
+<p class="muted"><a href="./">Okey Royale</a> · <a href="kosullar.html">Kullanım koşulları</a> · <a href="hesap-sil.html">Account deletion</a></p>
 </body>
 </html>
